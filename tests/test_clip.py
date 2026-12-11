@@ -1,0 +1,19 @@
+# Records a 15s house clip in headless Chromium and saves it. Usage: python tests/test_clip.py index.html <out_dir>
+import sys, pathlib
+from playwright.sync_api import sync_playwright
+page_path = pathlib.Path(sys.argv[1]).resolve().as_uri(); out = pathlib.Path(sys.argv[2])
+with sync_playwright() as p:
+    b = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
+    pg = b.new_page(viewport={"width":1280,"height":900}, accept_downloads=True)
+    errs=[]; pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: m.type=="error" and errs.append(m.text))
+    pg.goto(page_path); pg.wait_for_function("document.getElementById('compl').textContent.length>20", timeout=15000)
+    print("offline render rnb:", pg.evaluate("__ff.render(4)"))
+    pg.click("[data-g=house]")
+    print("house state:", pg.evaluate("(()=>{const s=__ff.state();return [s.title,s.bpm]})()"))
+    with pg.expect_download(timeout=40000) as dl:
+        pg.click("#clip"); pg.wait_for_timeout(4000)
+        print("mid: play disabled =", pg.evaluate("document.getElementById('play').disabled"))
+    d = dl.value; f = out/d.suggested_filename; d.save_as(f); pg.wait_for_timeout(300)
+    print("file:", f.name, f.stat().st_size, "| play disabled after =", pg.evaluate("document.getElementById('play').disabled"), "| note:", pg.inner_text("#copied"))
+    pg.click("#play"); pg.wait_for_timeout(500); print("play after clip:", pg.inner_text("#play")); pg.click("#play")
+    print("errors:", errs); b.close()
