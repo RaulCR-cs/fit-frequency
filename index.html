@@ -154,15 +154,15 @@ function compliment(pal,L,S,contrast,vivid){
   const neutral=pal.filter(c=>c.chroma<.12).reduce((a,c)=>a+c.share,0),names=pal.slice(0,3).map(c=>c.name.toLowerCase());
   let base;
   if(vivid.length>=2){const h=vivid.map(c=>c.hsl[0]),gap=hueGap(h[0],h[1]);
-    base=gap<25?`Tonal ${vivid[0].name.toLowerCase()} on ${vivid[1].name.toLowerCase()}. One colour family worn with intent always looks expensive.`
-      :gap<60?`${vivid[0].name} next to ${vivid[1].name.toLowerCase()} sit side by side on the colour wheel, so the whole fit flows.`
-      :gap>150?`${vivid[0].name} against ${vivid[1].name.toLowerCase()} is a true opposite pairing. Bold, and it works because you kept everything else calm.`
+    base=gap<25?`Tonal ${vivid[0].name.toLowerCase()} on ${vivid[1].name.toLowerCase()}. Sticking to one colour family like this looks expensive.`
+      :gap<60?`${vivid[0].name} and ${vivid[1].name.toLowerCase()} sit side by side on the colour wheel, so the whole fit flows.`
+      :gap>150?`${vivid[0].name} and ${vivid[1].name.toLowerCase()} are opposites on the colour wheel. It works because you kept everything else calm.`
       :`${vivid[0].name} and ${vivid[1].name.toLowerCase()} is a confident mix most people wouldn't try.`}
-  else if(L>.68&&pal.some(c=>c.chroma>.06))base=`Soft ${names[0]} with ${names[1]||"light neutrals"}. Pastels done this gently look effortless, and effortless is the hardest look to pull off.`;
-  else if(neutral>.6)base=`A clean ${names[0]} and ${names[1]||names[0]} base. Neutrals this sharp let the fit and the person do the talking.`;
+  else if(L>.68&&pal.some(c=>c.chroma>.06))base=`Soft ${names[0]} with ${names[1]||"light neutrals"}. Pastels this gentle are easy to get wrong, and you got them right.`;
+  else if(neutral>.6)base=`A clean ${names[0]} and ${names[1]||names[0]} base. Sharp neutrals like these keep the focus on the cut and on you.`;
   else base=`The ${names[0]} carries this fit and everything else backs it up.`;
   const loud=vivid.length>=2&&hueGap(vivid[0].hsl[0],vivid[1].hsl[0])>60;
-  const tail=loud?" The colours do the talking and you let them.":contrast>.55?" The light-dark contrast makes it pop from across the room.":contrast<.2?" Low contrast keeps it soft and easy.":" Balanced light and dark, nothing fighting for attention.";
+  const tail=loud?" Two strong colours, and neither one drowns out the other.":contrast>.55?" The contrast between light and dark makes it stand out from across the room.":contrast<.2?" Low contrast keeps it soft and easy.":" Light and dark are balanced, so nothing fights for attention.";
   return base+tail;
 }
 
