@@ -1,5 +1,9 @@
 # Fit Frequency
 
+![Banner](assets/banner.png)
+
+Side note: I made the banner above in Blender, from this project's own numbers. No AI images.
+
 Take a photo of an outfit and it turns it into a beat, a real colour-theory compliment and a release card to post.
 
 Try it: https://raulcr-cs.github.io/fit-frequency/
