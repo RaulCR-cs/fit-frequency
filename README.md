@@ -16,6 +16,20 @@ Try it: https://raulcr-cs.github.io/fit-frequency/
 
 To run it locally, open `index.html` in a browser.
 
+## Does the light change the song?
+
+It shouldn't: the clothes are the same whether the photo is dark or bright. `python lighting_test.py` reads four drawn outfits again with every pixel scaled from 0.5x to 1.5x and with warm and cool casts. Two changes made the reading steadier. The background is now told apart in CIELAB, where a pale blue wall and a beige one differ even at the same brightness. And a black, grey or white fit gets a fixed key, because its "hue" was camera noise that moved the key by up to 5 semitones.
+
+| Outfit | Song changes (genre, key or major/minor), 0.5x to 1.5x (before, after) | Same song under a colour cast, of 6 (before, after) |
+|---|---|---|
+| All black | 0, 0 | 1, 6 |
+| Pastel | 7, 5 | 0, 0 |
+| Bright | 2, 2 | 4, 4 |
+| Sample (olive hoodie) | 0, 1 | 4, 4 |
+
+The sample outfit got slightly worse: in a very dark photo (below 0.7x) it now changes once. Pastels are still the weak spot, because their colours sit close to a light background.
+
 ## Next steps
 - [x] Export a 15s clip (canvas and audio to video)
+- [x] Check the song stays the same in different light (see above)
 - [ ] Tune the genre thresholds on 5 real outfits
