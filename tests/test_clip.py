@@ -17,3 +17,4 @@ with sync_playwright() as p:
     print("file:", f.name, f.stat().st_size, "| play disabled after =", pg.evaluate("document.getElementById('play').disabled"), "| note:", pg.inner_text("#copied"))
     pg.click("#play"); pg.wait_for_timeout(500); print("play after clip:", pg.inner_text("#play")); pg.click("#play")
     print("errors:", errs); b.close()
+sys.exit(1 if errs else 0)  # fail the run on any page error

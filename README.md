@@ -1,5 +1,7 @@
 # Fit Frequency
 
+[![tests](https://github.com/RaulCR-cs/fit-frequency/actions/workflows/tests.yml/badge.svg)](https://github.com/RaulCR-cs/fit-frequency/actions/workflows/tests.yml)
+
 ![Banner](assets/banner.png)
 
 Side note: I made the banner above in Blender, from this project's own numbers. No AI images.
@@ -28,6 +30,15 @@ It shouldn't: the clothes are the same whether the photo is dark or bright. `pyt
 | Sample (olive hoodie) | 0, 1 | 4, 4 |
 
 The sample outfit got slightly worse: in a very dark photo (below 0.7x) it now changes once. Pastels are still the weak spot, because their colours sit close to a light background.
+
+## Project layout
+```
+index.html         the whole app: colour reading, music, compliment and release card, no build step
+lighting_test.py   reads the same outfits under different light and saves out/lighting.json
+tests/test_clip.py records a clip in a headless browser and fails on any page error, run on every push
+assets/            banner
+og.png             link preview image
+```
 
 ## Next steps
 - [x] Export a 15s clip (canvas and audio to video)
