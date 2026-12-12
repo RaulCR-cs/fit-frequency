@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 438" width="400" height="438" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+<rect width="400" height="438" fill="#e0e2de"/>
+<text x="16" y="24" font-size="15" font-weight="600" fill="#0f0f12">Using the wall to correct the light</text>
+<text x="16" y="43" font-size="11.5" fill="#55585c">Four drawn outfits, each read three ways. Totals across all four.</text>
+<text x="16" y="59" font-size="11.5" fill="#55585c">The wall fix steadies the light but trips on coloured walls.</text>
+<text x="16" y="90" font-size="12" font-weight="600" fill="#0f0f12">Song changes, photo 0.5x to 1.5x bright</text>
+<text x="384" y="90" font-size="11" text-anchor="end" fill="#55585c">fewer is better</text>
+<text x="16" y="115" font-size="11.5" fill="#0f0f12">Photo as it is</text>
+<rect x="166" y="104" width="184" height="14" fill="#c9ccc7" opacity=".45"/>
+<path d="M166,104 H180.40 A4,4 0 0 1 184.40,108 V114 A4,4 0 0 1 180.40,118 H166 Z" fill="#5f7a85"/>
+<text x="356" y="115" font-size="11.5" font-weight="600" fill="#0f0f12">8/80</text>
+<text x="16" y="137" font-size="11.5" fill="#0f0f12">Wall colour evened out</text>
+<rect x="166" y="126" width="184" height="14" fill="#c9ccc7" opacity=".45"/>
+<path d="M166,126 H180.40 A4,4 0 0 1 184.40,130 V136 A4,4 0 0 1 180.40,140 H166 Z" fill="#5f7a85"/>
+<text x="356" y="137" font-size="11.5" font-weight="600" fill="#0f0f12">8/80</text>
+<text x="16" y="159" font-size="11.5" fill="#0f0f12">Wall colour and brightness</text>
+<rect x="166" y="148" width="184" height="14" fill="#c9ccc7" opacity=".45"/>
+<path d="M166,148 H169.45 A3.450000000000003,3.450000000000003 0 0 1 172.90,151.45 V158.55 A3.450000000000003,3.450000000000003 0 0 1 169.45,162 H166 Z" fill="#a7802f"/>
+<text x="356" y="159" font-size="11.5" font-weight="600" fill="#0f0f12">3/80</text>
+<text x="16" y="200" font-size="12" font-weight="600" fill="#0f0f12">Warm or cool casts that keep the song</text>
+<text x="384" y="200" font-size="11" text-anchor="end" fill="#55585c">more is better</text>
+<text x="16" y="225" font-size="11.5" fill="#0f0f12">Photo as it is</text>
+<rect x="166" y="214" width="184" height="14" fill="#c9ccc7" opacity=".45"/>
+<path d="M166,214 H269.33 A4,4 0 0 1 273.33,218 V224 A4,4 0 0 1 269.33,228 H166 Z" fill="#5f7a85"/>
+<text x="356" y="225" font-size="11.5" font-weight="600" fill="#0f0f12">14/24</text>
+<text x="16" y="247" font-size="11.5" fill="#0f0f12">Wall colour evened out</text>
+<rect x="166" y="236" width="184" height="14" fill="#c9ccc7" opacity=".45"/>
+<path d="M166,236 H346.00 A4,4 0 0 1 350.00,240 V246 A4,4 0 0 1 346.00,250 H166 Z" fill="#5f7a85"/>
+<text x="356" y="247" font-size="11.5" font-weight="600" fill="#0f0f12">24/24</text>
+<text x="16" y="269" font-size="11.5" fill="#0f0f12">Wall colour and brightness</text>
+<rect x="166" y="258" width="184" height="14" fill="#c9ccc7" opacity=".45"/>
+<path d="M166,258 H346.00 A4,4 0 0 1 350.00,262 V268 A4,4 0 0 1 346.00,272 H166 Z" fill="#a7802f"/>
+<text x="356" y="269" font-size="11.5" font-weight="600" fill="#0f0f12">24/24</text>
+<text x="16" y="310" font-size="12" font-weight="600" fill="#0f0f12">Other wall colours that keep the song</text>
+<text x="384" y="310" font-size="11" text-anchor="end" fill="#55585c">more is better</text>
+<text x="16" y="335" font-size="11.5" fill="#0f0f12">Photo as it is</text>
+<rect x="166" y="324" width="184" height="14" fill="#c9ccc7" opacity=".45"/>
+<path d="M166,324 H346.00 A4,4 0 0 1 350.00,328 V334 A4,4 0 0 1 346.00,338 H166 Z" fill="#5f7a85"/>
+<text x="356" y="335" font-size="11.5" font-weight="600" fill="#0f0f12">20/20</text>
+<text x="16" y="357" font-size="11.5" fill="#0f0f12">Wall colour evened out</text>
+<rect x="166" y="346" width="184" height="14" fill="#c9ccc7" opacity=".45"/>
+<path d="M166,346 H300.00 A4,4 0 0 1 304.00,350 V356 A4,4 0 0 1 300.00,360 H166 Z" fill="#5f7a85"/>
+<text x="356" y="357" font-size="11.5" font-weight="600" fill="#0f0f12">15/20</text>
+<text x="16" y="379" font-size="11.5" fill="#0f0f12">Wall colour and brightness</text>
+<rect x="166" y="368" width="184" height="14" fill="#c9ccc7" opacity=".45"/>
+<path d="M166,368 H272.40 A4,4 0 0 1 276.40,372 V378 A4,4 0 0 1 272.40,382 H166 Z" fill="#a7802f"/>
+<text x="356" y="379" font-size="11.5" font-weight="600" fill="#0f0f12">12/20</text>
+<text x="16" y="426" font-size="11" fill="#55585c">Gold is the "White wall behind me" switch in the app.</text>
+</svg>

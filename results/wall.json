@@ -1,0 +1,2975 @@
+{
+ "modes": [
+  "off",
+  "cast",
+  "full"
+ ],
+ "rooms": [
+  "White",
+  "Pale blue",
+  "Beige",
+  "Sage",
+  "Charcoal"
+ ],
+ "gains": [
+  0.5,
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95,
+  1.0,
+  1.05,
+  1.1,
+  1.15,
+  1.2,
+  1.25,
+  1.3,
+  1.35,
+  1.4,
+  1.45,
+  1.5
+ ],
+ "warms": [
+  -0.15,
+  -0.1,
+  -0.05,
+  0.05,
+  0.1,
+  0.15
+ ],
+ "results": [
+  {
+   "mode": "off",
+   "fit": "Sample (olive hoodie, navy jeans)",
+   "base": {
+    "gain": 1,
+    "genre": "rnb",
+    "key": 2,
+    "minor": true,
+    "lead": "Olive"
+   },
+   "exposure_changes": 1,
+   "tint_kept": 4,
+   "rooms_kept": 5,
+   "exposure": [
+    {
+     "gain": 0.5,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Charcoal"
+    },
+    {
+     "gain": 0.55,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Charcoal"
+    },
+    {
+     "gain": 0.6,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Forest"
+    },
+    {
+     "gain": 0.65,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Forest"
+    },
+    {
+     "gain": 0.7,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Mocha"
+    },
+    {
+     "gain": 0.75,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Mocha"
+    },
+    {
+     "gain": 0.8,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Mocha"
+    },
+    {
+     "gain": 0.85,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Mocha"
+    },
+    {
+     "gain": 0.9,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 0.95,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.05,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.1,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.15,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.2,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.25,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.3,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.35,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.4,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Camel"
+    },
+    {
+     "gain": 1.45,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Camel"
+    },
+    {
+     "gain": 1.5,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Camel"
+    }
+   ],
+   "tint": [
+    {
+     "warm": -0.15,
+     "genre": "rnb",
+     "key": 3,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "warm": -0.1,
+     "genre": "rnb",
+     "key": 3,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "warm": -0.05,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "warm": 0.05,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "warm": 0.1,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "warm": 0.15,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    }
+   ],
+   "rooms": [
+    {
+     "room": "White",
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "room": "Pale blue",
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "room": "Beige",
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "room": "Sage",
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "room": "Charcoal",
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    }
+   ]
+  },
+  {
+   "mode": "off",
+   "fit": "All black",
+   "base": {
+    "gain": 1,
+    "genre": "rnb",
+    "key": 9,
+    "minor": true,
+    "lead": "Jet"
+   },
+   "exposure_changes": 0,
+   "tint_kept": 6,
+   "rooms_kept": 5,
+   "exposure": [
+    {
+     "gain": 0.5,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.55,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.6,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.65,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.7,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.75,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.8,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.85,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.9,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.95,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 1,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 1.05,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 1.1,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 1.15,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 1.2,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 1.25,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Charcoal"
+    },
+    {
+     "gain": 1.3,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Charcoal"
+    },
+    {
+     "gain": 1.35,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Charcoal"
+    },
+    {
+     "gain": 1.4,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Charcoal"
+    },
+    {
+     "gain": 1.45,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Charcoal"
+    },
+    {
+     "gain": 1.5,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Charcoal"
+    }
+   ],
+   "tint": [
+    {
+     "warm": -0.15,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "warm": -0.1,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "warm": -0.05,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "warm": 0.05,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "warm": 0.1,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "warm": 0.15,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    }
+   ],
+   "rooms": [
+    {
+     "room": "White",
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "room": "Pale blue",
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "room": "Beige",
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "room": "Sage",
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "room": "Charcoal",
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Blush"
+    }
+   ]
+  },
+  {
+   "mode": "off",
+   "fit": "Pastel",
+   "base": {
+    "gain": 1,
+    "genre": "lofi",
+    "key": 9,
+    "minor": false,
+    "lead": "Lavender"
+   },
+   "exposure_changes": 5,
+   "tint_kept": 0,
+   "rooms_kept": 5,
+   "exposure": [
+    {
+     "gain": 0.5,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Graphite"
+    },
+    {
+     "gain": 0.55,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Stone"
+    },
+    {
+     "gain": 0.6,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Stone"
+    },
+    {
+     "gain": 0.65,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Sage"
+    },
+    {
+     "gain": 0.7,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Sage"
+    },
+    {
+     "gain": 0.75,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Sage"
+    },
+    {
+     "gain": 0.8,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lilac"
+    },
+    {
+     "gain": 0.85,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lilac"
+    },
+    {
+     "gain": 0.9,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lilac"
+    },
+    {
+     "gain": 0.95,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lilac"
+    },
+    {
+     "gain": 1,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 1.05,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 1.1,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 1.15,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 1.2,
+     "genre": "lofi",
+     "key": 10,
+     "minor": false,
+     "lead": "Powder"
+    },
+    {
+     "gain": 1.25,
+     "genre": "lofi",
+     "key": 9,
+     "minor": true,
+     "lead": "Cloud"
+    },
+    {
+     "gain": 1.3,
+     "genre": "lofi",
+     "key": 1,
+     "minor": false,
+     "lead": "Blush"
+    },
+    {
+     "gain": 1.35,
+     "genre": "lofi",
+     "key": 1,
+     "minor": false,
+     "lead": "Blush"
+    },
+    {
+     "gain": 1.4,
+     "genre": "lofi",
+     "key": 1,
+     "minor": false,
+     "lead": "Blush"
+    },
+    {
+     "gain": 1.45,
+     "genre": "lofi",
+     "key": 9,
+     "minor": true,
+     "lead": "Cloud"
+    },
+    {
+     "gain": 1.5,
+     "genre": "lofi",
+     "key": 9,
+     "minor": true,
+     "lead": "Cloud"
+    }
+   ],
+   "tint": [
+    {
+     "warm": -0.15,
+     "genre": "lofi",
+     "key": 8,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "warm": -0.1,
+     "genre": "lofi",
+     "key": 8,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "warm": -0.05,
+     "genre": "lofi",
+     "key": 7,
+     "minor": false,
+     "lead": "Powder"
+    },
+    {
+     "warm": 0.05,
+     "genre": "lofi",
+     "key": 10,
+     "minor": true,
+     "lead": "Lavender"
+    },
+    {
+     "warm": 0.1,
+     "genre": "lofi",
+     "key": 11,
+     "minor": true,
+     "lead": "Blush"
+    },
+    {
+     "warm": 0.15,
+     "genre": "lofi",
+     "key": 0,
+     "minor": false,
+     "lead": "Blush"
+    }
+   ],
+   "rooms": [
+    {
+     "room": "White",
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "room": "Pale blue",
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "room": "Beige",
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "room": "Sage",
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "room": "Charcoal",
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    }
+   ]
+  },
+  {
+   "mode": "off",
+   "fit": "Bright",
+   "base": {
+    "gain": 1,
+    "genre": "house",
+    "key": 0,
+    "minor": false,
+    "lead": "Tangerine"
+   },
+   "exposure_changes": 2,
+   "tint_kept": 4,
+   "rooms_kept": 5,
+   "exposure": [
+    {
+     "gain": 0.5,
+     "genre": "rnb",
+     "key": 0,
+     "minor": true,
+     "lead": "Wine"
+    },
+    {
+     "gain": 0.55,
+     "genre": "rnb",
+     "key": 0,
+     "minor": true,
+     "lead": "Wine"
+    },
+    {
+     "gain": 0.6,
+     "genre": "house",
+     "key": 0,
+     "minor": true,
+     "lead": "Rust"
+    },
+    {
+     "gain": 0.65,
+     "genre": "house",
+     "key": 0,
+     "minor": true,
+     "lead": "Rust"
+    },
+    {
+     "gain": 0.7,
+     "genre": "house",
+     "key": 0,
+     "minor": true,
+     "lead": "Rust"
+    },
+    {
+     "gain": 0.75,
+     "genre": "house",
+     "key": 0,
+     "minor": true,
+     "lead": "Rust"
+    },
+    {
+     "gain": 0.8,
+     "genre": "house",
+     "key": 0,
+     "minor": true,
+     "lead": "Rust"
+    },
+    {
+     "gain": 0.85,
+     "genre": "house",
+     "key": 0,
+     "minor": true,
+     "lead": "Rust"
+    },
+    {
+     "gain": 0.9,
+     "genre": "house",
+     "key": 0,
+     "minor": true,
+     "lead": "Cherry"
+    },
+    {
+     "gain": 0.95,
+     "genre": "house",
+     "key": 0,
+     "minor": true,
+     "lead": "Cherry"
+    },
+    {
+     "gain": 1,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.05,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.1,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.15,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.2,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.25,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.3,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.35,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.4,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.45,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.5,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    }
+   ],
+   "tint": [
+    {
+     "warm": -0.15,
+     "genre": "house",
+     "key": 0,
+     "minor": true,
+     "lead": "Rust"
+    },
+    {
+     "warm": -0.1,
+     "genre": "house",
+     "key": 0,
+     "minor": true,
+     "lead": "Rust"
+    },
+    {
+     "warm": -0.05,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Rust"
+    },
+    {
+     "warm": 0.05,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "warm": 0.1,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "warm": 0.15,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    }
+   ],
+   "rooms": [
+    {
+     "room": "White",
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "room": "Pale blue",
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "room": "Beige",
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "room": "Sage",
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "room": "Charcoal",
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    }
+   ]
+  },
+  {
+   "mode": "cast",
+   "fit": "Sample (olive hoodie, navy jeans)",
+   "base": {
+    "gain": 1,
+    "genre": "rnb",
+    "key": 2,
+    "minor": true,
+    "lead": "Olive"
+   },
+   "exposure_changes": 1,
+   "tint_kept": 6,
+   "rooms_kept": 4,
+   "exposure": [
+    {
+     "gain": 0.5,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Charcoal"
+    },
+    {
+     "gain": 0.55,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Charcoal"
+    },
+    {
+     "gain": 0.6,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Forest"
+    },
+    {
+     "gain": 0.65,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Forest"
+    },
+    {
+     "gain": 0.7,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Mocha"
+    },
+    {
+     "gain": 0.75,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Mocha"
+    },
+    {
+     "gain": 0.8,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Mocha"
+    },
+    {
+     "gain": 0.85,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Mocha"
+    },
+    {
+     "gain": 0.9,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 0.95,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.05,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.1,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.15,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.2,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.25,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.3,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.35,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.4,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Camel"
+    },
+    {
+     "gain": 1.45,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Camel"
+    },
+    {
+     "gain": 1.5,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Camel"
+    }
+   ],
+   "tint": [
+    {
+     "warm": -0.15,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "warm": -0.1,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "warm": -0.05,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "warm": 0.05,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "warm": 0.1,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "warm": 0.15,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    }
+   ],
+   "rooms": [
+    {
+     "room": "White",
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "room": "Pale blue",
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "room": "Beige",
+     "genre": "rnb",
+     "key": 3,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "room": "Sage",
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "room": "Charcoal",
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    }
+   ]
+  },
+  {
+   "mode": "cast",
+   "fit": "All black",
+   "base": {
+    "gain": 1,
+    "genre": "rnb",
+    "key": 9,
+    "minor": true,
+    "lead": "Jet"
+   },
+   "exposure_changes": 0,
+   "tint_kept": 6,
+   "rooms_kept": 4,
+   "exposure": [
+    {
+     "gain": 0.5,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.55,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.6,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.65,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.7,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.75,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.8,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.85,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.9,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.95,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 1,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 1.05,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 1.1,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 1.15,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 1.2,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 1.25,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Charcoal"
+    },
+    {
+     "gain": 1.3,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Charcoal"
+    },
+    {
+     "gain": 1.35,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Charcoal"
+    },
+    {
+     "gain": 1.4,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Charcoal"
+    },
+    {
+     "gain": 1.45,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Charcoal"
+    },
+    {
+     "gain": 1.5,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Charcoal"
+    }
+   ],
+   "tint": [
+    {
+     "warm": -0.15,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "warm": -0.1,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "warm": -0.05,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "warm": 0.05,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "warm": 0.1,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "warm": 0.15,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    }
+   ],
+   "rooms": [
+    {
+     "room": "White",
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "room": "Pale blue",
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "room": "Beige",
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "room": "Sage",
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "room": "Charcoal",
+     "genre": "rnb",
+     "key": 1,
+     "minor": true,
+     "lead": "Blush"
+    }
+   ]
+  },
+  {
+   "mode": "cast",
+   "fit": "Pastel",
+   "base": {
+    "gain": 1,
+    "genre": "lofi",
+    "key": 9,
+    "minor": false,
+    "lead": "Lavender"
+   },
+   "exposure_changes": 5,
+   "tint_kept": 6,
+   "rooms_kept": 2,
+   "exposure": [
+    {
+     "gain": 0.5,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Graphite"
+    },
+    {
+     "gain": 0.55,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Stone"
+    },
+    {
+     "gain": 0.6,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Denim"
+    },
+    {
+     "gain": 0.65,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Sage"
+    },
+    {
+     "gain": 0.7,
+     "genre": "rnb",
+     "key": 9,
+     "minor": false,
+     "lead": "Sage"
+    },
+    {
+     "gain": 0.75,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Sage"
+    },
+    {
+     "gain": 0.8,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lilac"
+    },
+    {
+     "gain": 0.85,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lilac"
+    },
+    {
+     "gain": 0.9,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lilac"
+    },
+    {
+     "gain": 0.95,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lilac"
+    },
+    {
+     "gain": 1,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 1.05,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 1.1,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 1.15,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 1.2,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 1.25,
+     "genre": "lofi",
+     "key": 9,
+     "minor": true,
+     "lead": "Cloud"
+    },
+    {
+     "gain": 1.3,
+     "genre": "lofi",
+     "key": 1,
+     "minor": false,
+     "lead": "Blush"
+    },
+    {
+     "gain": 1.35,
+     "genre": "lofi",
+     "key": 1,
+     "minor": false,
+     "lead": "Blush"
+    },
+    {
+     "gain": 1.4,
+     "genre": "lofi",
+     "key": 1,
+     "minor": false,
+     "lead": "Blush"
+    },
+    {
+     "gain": 1.45,
+     "genre": "lofi",
+     "key": 9,
+     "minor": true,
+     "lead": "Cloud"
+    },
+    {
+     "gain": 1.5,
+     "genre": "lofi",
+     "key": 9,
+     "minor": true,
+     "lead": "Cloud"
+    }
+   ],
+   "tint": [
+    {
+     "warm": -0.15,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "warm": -0.1,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "warm": -0.05,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "warm": 0.05,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "warm": 0.1,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "warm": 0.15,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    }
+   ],
+   "rooms": [
+    {
+     "room": "White",
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "room": "Pale blue",
+     "genre": "lofi",
+     "key": 10,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "room": "Beige",
+     "genre": "lofi",
+     "key": 8,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "room": "Sage",
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "room": "Charcoal",
+     "genre": "lofi",
+     "key": 9,
+     "minor": true,
+     "lead": "Bone"
+    }
+   ]
+  },
+  {
+   "mode": "cast",
+   "fit": "Bright",
+   "base": {
+    "gain": 1,
+    "genre": "house",
+    "key": 0,
+    "minor": false,
+    "lead": "Tangerine"
+   },
+   "exposure_changes": 2,
+   "tint_kept": 6,
+   "rooms_kept": 5,
+   "exposure": [
+    {
+     "gain": 0.5,
+     "genre": "rnb",
+     "key": 0,
+     "minor": true,
+     "lead": "Wine"
+    },
+    {
+     "gain": 0.55,
+     "genre": "rnb",
+     "key": 0,
+     "minor": true,
+     "lead": "Wine"
+    },
+    {
+     "gain": 0.6,
+     "genre": "house",
+     "key": 0,
+     "minor": true,
+     "lead": "Wine"
+    },
+    {
+     "gain": 0.65,
+     "genre": "house",
+     "key": 0,
+     "minor": true,
+     "lead": "Rust"
+    },
+    {
+     "gain": 0.7,
+     "genre": "house",
+     "key": 0,
+     "minor": true,
+     "lead": "Rust"
+    },
+    {
+     "gain": 0.75,
+     "genre": "house",
+     "key": 0,
+     "minor": true,
+     "lead": "Rust"
+    },
+    {
+     "gain": 0.8,
+     "genre": "house",
+     "key": 0,
+     "minor": true,
+     "lead": "Rust"
+    },
+    {
+     "gain": 0.85,
+     "genre": "house",
+     "key": 0,
+     "minor": true,
+     "lead": "Rust"
+    },
+    {
+     "gain": 0.9,
+     "genre": "house",
+     "key": 0,
+     "minor": true,
+     "lead": "Rust"
+    },
+    {
+     "gain": 0.95,
+     "genre": "house",
+     "key": 0,
+     "minor": true,
+     "lead": "Cherry"
+    },
+    {
+     "gain": 1,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.05,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.1,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.15,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.2,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.25,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.3,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.35,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.4,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.45,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.5,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    }
+   ],
+   "tint": [
+    {
+     "warm": -0.15,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "warm": -0.1,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "warm": -0.05,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "warm": 0.05,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "warm": 0.1,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "warm": 0.15,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    }
+   ],
+   "rooms": [
+    {
+     "room": "White",
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "room": "Pale blue",
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "room": "Beige",
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Rust"
+    },
+    {
+     "room": "Sage",
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "room": "Charcoal",
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    }
+   ]
+  },
+  {
+   "mode": "full",
+   "fit": "Sample (olive hoodie, navy jeans)",
+   "base": {
+    "gain": 1,
+    "genre": "rnb",
+    "key": 2,
+    "minor": true,
+    "lead": "Olive"
+   },
+   "exposure_changes": 0,
+   "tint_kept": 6,
+   "rooms_kept": 3,
+   "exposure": [
+    {
+     "gain": 0.5,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 0.55,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 0.6,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 0.65,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 0.7,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 0.75,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 0.8,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 0.85,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 0.9,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 0.95,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.05,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.1,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.15,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.2,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.25,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.3,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.35,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.4,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.45,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "gain": 1.5,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    }
+   ],
+   "tint": [
+    {
+     "warm": -0.15,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "warm": -0.1,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "warm": -0.05,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "warm": 0.05,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "warm": 0.1,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "warm": 0.15,
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    }
+   ],
+   "rooms": [
+    {
+     "room": "White",
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "room": "Pale blue",
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "room": "Beige",
+     "genre": "rnb",
+     "key": 3,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "room": "Sage",
+     "genre": "rnb",
+     "key": 2,
+     "minor": true,
+     "lead": "Olive"
+    },
+    {
+     "room": "Charcoal",
+     "genre": "rnb",
+     "key": 2,
+     "minor": false,
+     "lead": "Sand"
+    }
+   ]
+  },
+  {
+   "mode": "full",
+   "fit": "All black",
+   "base": {
+    "gain": 1,
+    "genre": "rnb",
+    "key": 9,
+    "minor": true,
+    "lead": "Jet"
+   },
+   "exposure_changes": 0,
+   "tint_kept": 6,
+   "rooms_kept": 4,
+   "exposure": [
+    {
+     "gain": 0.5,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.55,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.6,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.65,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.7,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.75,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.8,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.85,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.9,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 0.95,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 1,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 1.05,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 1.1,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 1.15,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 1.2,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 1.25,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 1.3,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 1.35,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "gain": 1.4,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Charcoal"
+    },
+    {
+     "gain": 1.45,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Charcoal"
+    },
+    {
+     "gain": 1.5,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Charcoal"
+    }
+   ],
+   "tint": [
+    {
+     "warm": -0.15,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "warm": -0.1,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "warm": -0.05,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "warm": 0.05,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "warm": 0.1,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "warm": 0.15,
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    }
+   ],
+   "rooms": [
+    {
+     "room": "White",
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "room": "Pale blue",
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "room": "Beige",
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Jet"
+    },
+    {
+     "room": "Sage",
+     "genre": "rnb",
+     "key": 9,
+     "minor": true,
+     "lead": "Charcoal"
+    },
+    {
+     "room": "Charcoal",
+     "genre": "trap",
+     "key": 9,
+     "minor": true,
+     "lead": "Cloud"
+    }
+   ]
+  },
+  {
+   "mode": "full",
+   "fit": "Pastel",
+   "base": {
+    "gain": 1,
+    "genre": "lofi",
+    "key": 9,
+    "minor": false,
+    "lead": "Lavender"
+   },
+   "exposure_changes": 3,
+   "tint_kept": 6,
+   "rooms_kept": 2,
+   "exposure": [
+    {
+     "gain": 0.5,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 0.55,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 0.6,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 0.65,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 0.7,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 0.75,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 0.8,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 0.85,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 0.9,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 0.95,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 1,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 1.05,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 1.1,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 1.15,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 1.2,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "gain": 1.25,
+     "genre": "lofi",
+     "key": 9,
+     "minor": true,
+     "lead": "Bone"
+    },
+    {
+     "gain": 1.3,
+     "genre": "lofi",
+     "key": 1,
+     "minor": false,
+     "lead": "Sand"
+    },
+    {
+     "gain": 1.35,
+     "genre": "lofi",
+     "key": 1,
+     "minor": false,
+     "lead": "Sand"
+    },
+    {
+     "gain": 1.4,
+     "genre": "lofi",
+     "key": 1,
+     "minor": false,
+     "lead": "Sand"
+    },
+    {
+     "gain": 1.45,
+     "genre": "lofi",
+     "key": 9,
+     "minor": true,
+     "lead": "Ice"
+    },
+    {
+     "gain": 1.5,
+     "genre": "lofi",
+     "key": 9,
+     "minor": true,
+     "lead": "Ice"
+    }
+   ],
+   "tint": [
+    {
+     "warm": -0.15,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "warm": -0.1,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "warm": -0.05,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "warm": 0.05,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "warm": 0.1,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "warm": 0.15,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    }
+   ],
+   "rooms": [
+    {
+     "room": "White",
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lilac"
+    },
+    {
+     "room": "Pale blue",
+     "genre": "lofi",
+     "key": 10,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "room": "Beige",
+     "genre": "lofi",
+     "key": 8,
+     "minor": false,
+     "lead": "Powder"
+    },
+    {
+     "room": "Sage",
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "lead": "Lavender"
+    },
+    {
+     "room": "Charcoal",
+     "genre": "lofi",
+     "key": 9,
+     "minor": true,
+     "lead": "Cloud"
+    }
+   ]
+  },
+  {
+   "mode": "full",
+   "fit": "Bright",
+   "base": {
+    "gain": 1,
+    "genre": "house",
+    "key": 0,
+    "minor": false,
+    "lead": "Tangerine"
+   },
+   "exposure_changes": 0,
+   "tint_kept": 6,
+   "rooms_kept": 3,
+   "exposure": [
+    {
+     "gain": 0.5,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 0.55,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 0.6,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 0.65,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 0.7,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 0.75,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 0.8,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 0.85,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 0.9,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 0.95,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.05,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.1,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.15,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.2,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.25,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.3,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.35,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.4,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.45,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "gain": 1.5,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    }
+   ],
+   "tint": [
+    {
+     "warm": -0.15,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "warm": -0.1,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "warm": -0.05,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "warm": 0.05,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "warm": 0.1,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "warm": 0.15,
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    }
+   ],
+   "rooms": [
+    {
+     "room": "White",
+     "genre": "house",
+     "key": 0,
+     "minor": true,
+     "lead": "Cherry"
+    },
+    {
+     "room": "Pale blue",
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "room": "Beige",
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "room": "Sage",
+     "genre": "house",
+     "key": 0,
+     "minor": false,
+     "lead": "Tangerine"
+    },
+    {
+     "room": "Charcoal",
+     "genre": "house",
+     "key": 1,
+     "minor": false,
+     "lead": "Coral"
+    }
+   ]
+  }
+ ]
+}

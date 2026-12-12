@@ -1,6 +1,6 @@
 """Lighting test: does the same outfit get the same song in different light?
 
-  python lighting_test.py      # writes out/lighting.json
+  python -m experiments.lighting_test      # writes results/lighting.json
 
 Runs the page's own analyse() and genre rule in headless Chromium on four drawn
 test outfits. Each outfit is read again with every pixel scaled from 0.5x to 1.5x
@@ -65,8 +65,8 @@ def main():
         b.close()
     if errs:
         raise SystemExit(f"page errors: {errs}")
-    pathlib.Path("out/lighting.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
-    print("saved out/lighting.json")
+    pathlib.Path("results/lighting.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    print("saved results/lighting.json")
 
 
 if __name__ == "__main__":
