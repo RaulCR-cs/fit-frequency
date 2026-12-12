@@ -5,16 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fit Frequency</title>
 <meta name="description" content="Fit Frequency turns a photo of an outfit into a short beat. It reads the outfit's colours, picks a key, tempo and genre, plays a loop, gives a colour-theory compliment and makes a release-style card you can save.">
+<meta property="og:title" content="Fit Frequency">
+<meta property="og:description" content="Fit Frequency turns a photo of an outfit into a short beat. It reads the outfit's colours, picks a key, tempo and genre, plays a loop, gives a colour-theory compliment and makes a release-style card you can save.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raulcr-cs.github.io/fit-frequency/">
+<meta property="og:image" content="https://raulcr-cs.github.io/fit-frequency/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a streetwear single drop, confident and kind
    IDEA a 7-inch single sleeve + garment hang tag, generated from your fit
    PICTURE the release card itself, live: photo, palette strip, title, BPM, key, equalizer
-   COLOUR ecru / ink (from my Pinterest boards), accent = the fit's own strongest colour (cognac before a fit loads)
+   COLOUR bone and sea, accent = the fit's own strongest colour (sea before a fit loads)
    TYPE Instrument Serif for headings and the compliment, Archivo for numbers and tags, Inter for text
    LAYOUT laptop: card left (big), controls + compliment right; phone: title, card, controls */
-:root{color-scheme:light dark;--bg:light-dark(#ece7df,#141110);--ink:light-dark(#141213,#ece7df);--soft:light-dark(#e2dcd2,#211c19);--line:light-dark(#cfc7bb,#352e29);--mute:light-dark(#5c554e,#b3aa9f);--acc:light-dark(#80522a,#c9a265);--serif:"Instrument Serif",Georgia,serif}
+:root{color-scheme:light dark;--bg:light-dark(#e0e2de,#111315);--ink:light-dark(#0f0f12,#e0e2de);--soft:light-dark(#d3d6d1,#1c1f22);--line:light-dark(#bfc4bf,#2f3438);--mute:light-dark(#4c5157,#a7aeb2);--acc:light-dark(#5f7a85,#99adb6);--serif:"Instrument Serif",Georgia,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -116,6 +122,10 @@ const hex=c=>"#"+c.map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");
 const GREYS=new Set(["Jet","Charcoal","Graphite","Stone","Bone","Cloud","Ice"]);
 const chromaOf=c=>(Math.max(...c)-Math.min(...c))/255;
 const nameOf=c=>{const grey=chromaOf(c)<.1,pool=NAMED.filter(n=>GREYS.has(n[0])===grey);return pool.reduce((best,n)=>dist(c,n[1])<dist(c,best[1])?n:best)[0]};
+function lab(c){const f=v=>{v/=255;return v>.04045?((v+.055)/1.055)**2.4:v/12.92},[r,g,b]=c.map(f);
+  const X=(.4124*r+.3576*g+.1805*b)/.95047,Y=.2126*r+.7152*g+.0722*b,Z=(.0193*r+.1192*g+.9505*b)/1.08883,h=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;
+  return [116*h(Y)-16,500*(h(X)-h(Y)),200*(h(Y)-h(Z))]}
+let BG_DE=15;
 function hueGap(a,b){const d=Math.abs(a-b)%360;return d>180?360-d:d}
 
 function kmeans(px,k){let cs=[];for(let i=0;i<k;i++)cs.push(px[Math.floor((i+.5)*px.length/k)].slice());let as=new Array(px.length).fill(0);
@@ -130,21 +140,31 @@ function analyse(img){
   for(let y=0;y<S;y++)for(let X=0;X<S;X++){const i=(y*S+X)*4,p=[d[i],d[i+1],d[i+2]];
     (X<S*.12||X>S*.88||y<S*.06)?edge.push(p):(X>S*.22&&X<S*.78?body.push(p):null)}
   const bg=edge.reduce((a,p)=>[a[0]+p[0]/edge.length,a[1]+p[1]/edge.length,a[2]+p[2]/edge.length],[0,0,0]);
-  let cl=kmeans(body,6).filter(c=>dist(c.c,bg)>38);if(cl.length<2)cl=kmeans(body,5);
+  // background test in CIELAB, where a pale blue and a beige wall count as different even at the same brightness
+  const bgLab=lab(bg);let cl=kmeans(body,6).filter(c=>dist(lab(c.c),bgLab)>BG_DE);if(cl.length<2)cl=kmeans(body,5);
   cl.sort((a,b)=>b.n-a.n);let tot=cl.reduce((a,c)=>a+c.n,0);cl=cl.filter((c,i)=>i<2||c.n/tot>=.06);tot=cl.reduce((a,c)=>a+c.n,0);
   return cl.slice(0,5).map(c=>({rgb:c.c,share:c.n/tot,hsl:rgb2hsl(c.c),chroma:(Math.max(...c.c)-Math.min(...c.c))/255,name:nameOf(c.c)}));
 }
 
 // ---------- palette -> music + words ----------
-function decide(pal,keepGenre){
+// the genre rule on its own, so the page's genre map and the tests use exactly what decide() uses
+const classify=(L,S,contrast)=>S>.32&&L>.3?"house":L>.6?"lofi":L<.32&&contrast>.5?"trap":"rnb";
+// The strongest colour's hue picks the root note. A black, grey or white fit has no real hue:
+// its "hue" is camera noise and moved the key by up to 5 semitones in the lighting test, so it gets a fixed root (A).
+const NEUTRAL_KEY=9;
+const keyOf=lead=>lead.chroma<.12?NEUTRAL_KEY:Math.round(lead.hsl[0]/30)%12;
+// everything the music is chosen from, with no side effects
+function features(pal){
   const L=pal.reduce((a,c)=>a+c.hsl[2]*c.share,0),S=pal.reduce((a,c)=>a+c.chroma*c.share,0);
   const ls=pal.map(c=>c.hsl[2]),contrast=Math.max(...ls)-Math.min(...ls);
   const vivid=pal.filter(c=>c.chroma>.2);
   const lead=(vivid.length?vivid:pal).slice().sort((a,b)=>b.chroma*b.share-a.chroma*a.share)[0];
-  const auto=S>.32&&L>.3?"house":L>.6?"lofi":L<.32&&contrast>.5?"trap":"rnb";
+  return {L,S,contrast,vivid,lead,auto:classify(L,S,contrast),key:keyOf(lead),minor:L<.5||S<.12};
+}
+function decide(pal,keepGenre){
+  const {L,S,contrast,vivid,lead,auto,key,minor}=features(pal);
   const genre=keepGenre||auto,g=GENRES[genre];
   const bpm=Math.round(g.bpm[0]+(g.bpm[1]-g.bpm[0])*Math.min(1,S*1.6));
-  const key=Math.round(lead.hsl[0]/30)%12,minor=L<.5||S<.12;
   state.fx={L,S,contrast,vivid,lead};
   Object.assign(state,{palette:pal,auto,genre,bpm,key,minor});
   state.title=`${lead.name} ${WORDS[genre][Math.floor(lead.hsl[0]+pal.length*7)%5]}`;
@@ -243,8 +263,19 @@ async function clip(){
   btn.textContent="Save 15s clip";clipping=false;$("play").disabled=false;
   note.textContent=ext==="mp4"?"Clip saved (MP4).":"Clip saved (WebM). Instagram wants MP4: open it in Chrome or Safari, or convert it first.";
 }
+// ---------- lighting check: is the song about the clothes or about the light? ----------
+// gain scales every pixel (0.7 = a darker photo), warm pushes red up and blue down (negative = cooler, like shade)
+function relight(img,gain=1,warm=0){const c=document.createElement("canvas");c.width=img.width;c.height=img.height;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0);
+  if(gain===1&&!warm)return c;const im=x.getImageData(0,0,c.width,c.height),d=im.data;
+  for(let i=0;i<d.length;i+=4){d[i]=Math.min(255,d[i]*gain*(1+warm));d[i+1]=Math.min(255,d[i+1]*gain);d[i+2]=Math.min(255,d[i+2]*gain*(1-warm))}
+  x.putImageData(im,0,0);return c}
+function readFit(img){const f=features(analyse(img));return {genre:f.auto,key:f.key,minor:f.minor,L:f.L,S:f.S,contrast:f.contrast,lead:f.lead.name}}
+const GAINS=[.6,.7,.8,.9,1,1.1,1.2,1.3,1.4];
+function lightCheck(img){const src=img.width>480?shrink(img,480):img;return GAINS.map(g=>({gain:g,...readFit(relight(src,g))}))}
+function shrink(img,m){const r=m/Math.max(img.width,img.height),c=document.createElement("canvas");c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext("2d").drawImage(img,0,0,c.width,c.height);return c}
+
 // offline render, used by tests
-window.__ff={state:()=>state,render:async(sec=4)=>{const ctx=new OfflineAudioContext(1,44100*sec,44100),m=setupAudio(ctx);let i=0,t=0;const sx=60/state.bpm/4;while(t<sec-.5){schedule(ctx,m,i,t);t+=sx;i++}
+window.__ff={state:()=>state,classify,analyse,drawFit,setBg:v=>BG_DE=v,get SAMPLE(){return SAMPLE},relight,readFit,lightCheck,render:async(sec=4)=>{const ctx=new OfflineAudioContext(1,44100*sec,44100),m=setupAudio(ctx);let i=0,t=0;const sx=60/state.bpm/4;while(t<sec-.5){schedule(ctx,m,i,t);t+=sx;i++}
   const b=await ctx.startRendering(),d=b.getChannelData(0);let s=0,bad=0;for(const v of d){if(!isFinite(v))bad++;s+=v*v}return{rms:Math.sqrt(s/d.length),bad}}};
 
 // ---------- equalizer ----------
@@ -256,18 +287,18 @@ requestAnimationFrame(draw);
 function card(){
   const c=$("card"),x=c.getContext("2d"),W=1080,H=1350,pal=state.palette,acc=hex(state.fx.lead.rgb);
   document.documentElement.style.setProperty("--acc",acc);
-  x.fillStyle="#141110";x.fillRect(0,0,W,H);
+  x.fillStyle="#111315";x.fillRect(0,0,W,H);
   const ph=state.photo,box=960;if(ph){const r=Math.min(ph.width,ph.height);const cw0=ph.width,ch0=ph.height,tw=Math.min(cw0,ch0*W/box),th=tw*box/W;x.drawImage(ph,(cw0-tw)/2,(ch0-th)/2,tw,th,0,0,W,box)}
   const sh=x.createLinearGradient(0,box-320,0,box);sh.addColorStop(0,"rgba(0,0,0,0)");sh.addColorStop(1,"rgba(0,0,0,.75)");x.fillStyle=sh;x.fillRect(0,box-320,W,320);
   let px=0;pal.forEach(p=>{const w=W*p.share;x.fillStyle=hex(p.rgb);x.fillRect(px,box,w+1,46);px+=w});
-  x.fillStyle="#ece7df";x.font="400 112px \"Instrument Serif\", Georgia, serif";x.textBaseline="alphabetic";
+  x.fillStyle="#e0e2de";x.font="400 112px \"Instrument Serif\", Georgia, serif";x.textBaseline="alphabetic";
   const words=state.title.split(" ");let line="",y=box-150;const lines=[];words.forEach(w=>{const t=line?line+" "+w:w;if(x.measureText(t).width>W-120&&line){lines.push(line);line=w}else line=t});lines.push(line);
   lines.slice(-2).forEach((l,i,a)=>x.fillText(l,60,box-40-(a.length-1-i)*104));
-  x.fillStyle="#ece7df";x.font="800 32px Archivo, Inter, sans-serif";
+  x.fillStyle="#e0e2de";x.font="800 32px Archivo, Inter, sans-serif";
   x.fillText(`${GENRES[state.genre].name.toUpperCase()}  ·  ${state.bpm} BPM  ·  ${NOTES[state.key]} ${state.minor?"MINOR":"MAJOR"}`,60,box+120);
-  x.font="italic 400 38px \"Instrument Serif\", Georgia, serif";x.fillStyle="#d3c9bb";
+  x.font="italic 400 38px \"Instrument Serif\", Georgia, serif";x.fillStyle="#c9ced0";
   const cw=state.compl.split(" ");line="";let yy=box+172;for(const w of cw){const t=line?line+" "+w:w;if(x.measureText(t).width>W-120){x.fillText(line,60,yy);yy+=40;line=w;if(yy>H-110)break}else line=t}if(yy<=H-110)x.fillText(line,60,yy);
-  x.fillStyle=state.fx.lead.hsl[2]<.22?"#f4f4f4":acc;x.fillRect(60,H-58,60,10);x.fillStyle="#ece7df";x.font="800 26px Archivo, Inter, sans-serif";x.textAlign="right";x.fillText("FIT FREQUENCY",W-60,H-44);x.textAlign="left";
+  x.fillStyle=state.fx.lead.hsl[2]<.22?"#f4f4f4":acc;x.fillRect(60,H-58,60,10);x.fillStyle="#e0e2de";x.font="800 26px Archivo, Inter, sans-serif";x.textAlign="right";x.fillText("FIT FREQUENCY",W-60,H-44);x.textAlign="left";
   try{$("cardImg").src=c.toDataURL("image/jpeg",.9)}catch(e){}
 }
 
@@ -288,14 +319,16 @@ function load(img,sample){state.photo=img;decide(analyse(img));render();$("hint"
 $("file").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{load(im,false);URL.revokeObjectURL(u)};im.src=u});
 
 // sample fit: a drawn outfit so the page works before any upload
-function sampleFit(){const c=document.createElement("canvas");c.width=c.height=800;const x=c.getContext("2d");
-  x.fillStyle="#e9e6e1";x.fillRect(0,0,800,800);x.fillStyle="#d8d3cc";x.fillRect(0,640,800,160);
-  x.fillStyle="#5d6236";x.beginPath();x.moveTo(250,170);x.quadraticCurveTo(400,120,550,170);x.lineTo(640,420);x.lineTo(575,440);x.lineTo(560,330);x.lineTo(555,470);x.lineTo(245,470);x.lineTo(240,330);x.lineTo(225,440);x.lineTo(160,420);x.closePath();x.fill();
-  x.fillStyle="#4b4f2b";x.beginPath();x.arc(400,150,62,Math.PI,0);x.fill();x.fillRect(330,330,140,60);
-  x.fillStyle="#1f2638";x.fillRect(262,470,120,250);x.fillRect(418,470,120,250);x.fillStyle="#2a3349";x.fillRect(262,470,276,40);
-  x.fillStyle="#f2efe8";x.beginPath();x.ellipse(310,735,72,26,0,0,7);x.ellipse(490,735,72,26,0,0,7);x.fill();x.fillStyle="#b8492e";x.fillRect(250,742,120,10);x.fillRect(430,742,120,10);
-  x.fillStyle="#c9a27a";x.beginPath();x.arc(400,95,46,0,7);x.fill();
-  const im=new Image();im.onload=()=>load(im,true);im.src=c.toDataURL()}
+const SAMPLE={bg:"#e9e6e1",floor:"#d8d3cc",top:"#5d6236",hood:"#4b4f2b",legs:"#1f2638",belt:"#2a3349",shoe:"#f2efe8",stripe:"#b8492e",skin:"#c9a27a"};
+function drawFit(k=SAMPLE){const c=document.createElement("canvas");c.width=c.height=800;const x=c.getContext("2d");
+  x.fillStyle=k.bg;x.fillRect(0,0,800,800);x.fillStyle=k.floor;x.fillRect(0,640,800,160);
+  x.fillStyle=k.top;x.beginPath();x.moveTo(250,170);x.quadraticCurveTo(400,120,550,170);x.lineTo(640,420);x.lineTo(575,440);x.lineTo(560,330);x.lineTo(555,470);x.lineTo(245,470);x.lineTo(240,330);x.lineTo(225,440);x.lineTo(160,420);x.closePath();x.fill();
+  x.fillStyle=k.hood;x.beginPath();x.arc(400,150,62,Math.PI,0);x.fill();x.fillRect(330,330,140,60);
+  x.fillStyle=k.legs;x.fillRect(262,470,120,250);x.fillRect(418,470,120,250);x.fillStyle=k.belt;x.fillRect(262,470,276,40);
+  x.fillStyle=k.shoe;x.beginPath();x.ellipse(310,735,72,26,0,0,7);x.ellipse(490,735,72,26,0,0,7);x.fill();x.fillStyle=k.stripe;x.fillRect(250,742,120,10);x.fillRect(430,742,120,10);
+  x.fillStyle=k.skin;x.beginPath();x.arc(400,95,46,0,7);x.fill();return c}
+// sample fit: a drawn outfit so the page works before any upload
+function sampleFit(){const im=new Image();im.onload=()=>load(im,true);im.src=drawFit().toDataURL()}
 document.fonts?.ready.then(sampleFit)??sampleFit();
 }
 document.fonts&&document.fonts.ready.then(()=>{try{if(state.palette)card()}catch(e){}});
