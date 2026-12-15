@@ -43,7 +43,7 @@ A darker photo or a warm lamp changes the wall and the clothes by the same amoun
 
 Fixing the wall's colour and brightness cut song changes across 0.5x to 1.5x brightness from 8 to 3. Every warm and cool cast kept the song (24 of 24, up from 14). Pastel, the weak spot above, now holds the same song from 0.5x to 1.2x instead of 0.8x to 1.15x. All 3 changes left are pastel photos at 1.25x and brighter, where the pale colours clip to pure white and there's nothing left to correct.
 
-The catch is that the photo can't tell a beige wall from a white wall under a warm lamp. With the fix on, only 12 of 20 outfit and wall pairs kept their song. A charcoal wall moved all four outfits and beige moved two. Even a white wall moved the bright outfit from C major to C minor, because its lightness (0.51) sits right on the major and minor line at 0.5. So the app doesn't guess: the fix is off by default and the "White wall behind me" switch turns it on. `tests/test_wall.py` checks that with the switch on, a pastel fit at 0.6x brightness or under a warm cast gets the same song as the well lit photo.
+Under a warm lamp, though, the photo can't tell a beige wall from a white one. With the fix on, only 12 of 20 outfit and wall pairs kept their song. A charcoal wall moved all four outfits and beige moved two. Even a white wall moved the bright outfit from C major to C minor, because its lightness (0.51) sits right on the major and minor line at 0.5. So the app doesn't guess: the fix is off by default and the "White wall behind me" switch turns it on. `tests/test_wall.py` checks that with the switch on, a pastel fit at 0.6x brightness or under a warm cast gets the same song as the well lit photo.
 
 ## Project layout
 ```
