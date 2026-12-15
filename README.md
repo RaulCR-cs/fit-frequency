@@ -54,6 +54,8 @@ chart_wall.py      draws assets/wall.png and wall-dark.png from results/wall.jso
 tests/             test_clip.py records a clip, test_wall.py checks the wall switch, both run on every push
 assets/            banner and charts
 og.png             link preview image
+banner.webp        smaller copy of the Blender banner for the page header
+banner-phone.webp  a tighter crop of it for phones
 ```
 
 ## Next steps

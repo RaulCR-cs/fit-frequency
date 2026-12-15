@@ -12,6 +12,7 @@
 <meta property="og:image" content="https://raulcr-cs.github.io/fit-frequency/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a streetwear single drop, confident and kind
@@ -32,9 +33,25 @@ h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height
 </head>
 <body>
 <style>
-.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;border-bottom:3px solid var(--acc);transition:border-color .4s}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);align-items:center;gap:20px clamp(24px,4vw,56px);max-width:1240px;border-bottom:3px solid var(--acc);transition:border-color .4s}
+/* portfolio strip, the same on all four project pages */
+.strip{border-bottom:1px solid var(--line)}
+.strip div{max-width:1240px;padding:0 max(5vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
+.strip b{font-weight:600;font-size:14px;margin-right:auto}
+.strip a{display:flex;align-items:center;min-height:44px;font-size:14px;color:var(--mute);text-decoration:none}
+.strip a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.strip a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:#5f7a85;text-decoration-thickness:2px;text-underline-offset:6px}
+.strip a:focus-visible{outline:3px solid #5f7a85;outline-offset:2px}
+.plate{margin:0}
+.plate img{display:block;width:100%;height:auto;border:1px solid #99adb6;border-radius:4px;background:#e0e2de}
+.plate figcaption{font-size:13px;color:var(--mute);margin-top:8px;line-height:1.45}
+@media(max-width:760px){
+  .top{grid-template-columns:minmax(0,1fr)}
+  .plate figcaption{display:none}
+  .strip div{gap:0 14px}.strip b{width:100%;margin:10px 0 -8px}.strip a{font-size:13px}
+}
 .top h1{font-size:clamp(46px,6.6vw,76px);font-weight:400}
-.top p{margin:0;color:var(--mute);max-width:46ch}
+.top p{margin:14px 0 0;color:var(--mute);max-width:46ch}
 .main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;max-width:1240px}
 @media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}}
 .sleeve{position:relative;background:var(--soft);border-radius:2px;overflow:hidden;aspect-ratio:4/5}
@@ -65,9 +82,20 @@ label.up input{position:absolute;opacity:0;width:1px;height:1px}
 .how h2{font-size:26px;margin-bottom:6px}.how p{margin:0;color:var(--mute)}
 .note{font-size:13px;color:var(--mute)}
 </style>
+<nav class="strip" aria-label="Raahul Chatupa's projects"><div>
+  <b>Raahul Chatupa</b>
+  <a href="https://raulcr-cs.github.io/casino-lab/">Casino lab</a>
+  <a href="https://raulcr-cs.github.io/drop-desk/">Drop Desk</a>
+  <a href="https://raulcr-cs.github.io/fit-frequency/" aria-current="page">Fit Frequency</a>
+  <a href="https://sydney-train-delays.streamlit.app">Train delays</a>
+</div></nav>
 <header class="band top">
-  <h1>Fit Frequency</h1>
-  <p>Drop a photo of your fit. It reads the colours, writes a beat in the right key, and tells you what's working.</p>
+  <div>
+    <h1>Fit Frequency</h1>
+    <p>Drop a photo of your fit. It reads the colours, writes a beat in the right key, and tells you what's working.</p>
+  </div>
+  <figure class="plate"><picture><source media="(max-width: 760px)" srcset="banner-phone.webp" width="1000" height="424"><img src="banner.webp" width="1600" height="900" fetchpriority="high" alt="Rows of rounded columns in olive, ink, sage and graphite. Each column is one 16th note over two bars, as tall as it is loud. The app turned its sample outfit into an R&amp;B beat at 73 BPM in D minor, from an outfit that was 55% olive, 27% ink, 10% sage and 8% graphite."></picture>
+    <figcaption>Rendered in Blender from the beat the app made for its sample outfit.</figcaption></figure>
 </header>
 
 <main class="band main">
