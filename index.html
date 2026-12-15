@@ -81,6 +81,7 @@ label.up input{position:absolute;opacity:0;width:1px;height:1px}
 .how{max-width:1240px;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px 32px;border-top:1.5px solid var(--line)}
 .how h2{font-size:26px;margin-bottom:6px}.how p{margin:0;color:var(--mute)}
 .note{font-size:13px;color:var(--mute)}
+.edgerow{flex-wrap:nowrap}.edgerow .chip{flex:none}.edgerow .note{font-size:14px}@media(max-width:600px){.edgerow{flex-wrap:wrap}}
 </style>
 <nav class="strip" aria-label="Raahul Chatupa's projects"><div>
   <b>Raahul Chatupa</b>
@@ -113,6 +114,7 @@ label.up input{position:absolute;opacity:0;width:1px;height:1px}
       <span class="note" id="wallNote">Turn on if the wall is plain white or light grey. The app then reads the wall like a light meter, so a dim room or a warm lamp doesn't change your song.</span>
     </div>
     <div class="meta"><div><small>Genre</small><b id="mGenre">R&amp;B</b></div><div><small>Tempo</small><b id="mBpm">78 BPM</b></div><div><small>Key</small><b id="mKey">A minor</b></div></div>
+    <div class="row edgerow"><span class="note" id="edge" role="status"></span><button class="chip" id="bside" type="button" aria-pressed="false" hidden>Play the B-side</button></div>
     <div class="row" id="genres" role="group" aria-label="Genre"></div>
     <p class="compl" id="compl">Reading the fit…</p>
     <div class="sw" id="sw" aria-label="Palette"></div>
@@ -145,7 +147,7 @@ const NOTES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
 const NAMED = [["Midnight",[22,24,38]],["Jet",[18,18,18]],["Charcoal",[54,54,58]],["Graphite",[82,82,86]],["Stone",[128,124,118]],["Bone",[226,218,200]],["Cloud",[238,240,242]],["Navy",[30,42,86]],["Denim",[70,96,140]],["Sky",[140,186,222]],["Olive",[98,102,50]],["Sage",[150,170,140]],["Forest",[34,70,46]],["Rust",[160,74,40]],["Clay",[184,112,82]],["Sand",[206,182,140]],["Camel",[176,132,82]],["Mocha",[92,64,48]],["Cherry",[176,30,46]],["Coral",[240,120,100]],["Blush",[232,180,180]],["Lilac",[184,160,210]],["Plum",[94,48,86]],["Gold",[214,170,60]],["Lemon",[240,222,90]],["Tangerine",[240,130,40]],["Teal",[30,120,126]],["Mint",[170,220,190]],["Cobalt",[40,70,190]],["Powder",[198,214,236]],["Ice",[226,236,244]],["Ink",[32,38,56]],["Lavender",[206,196,232]],["Wine",[104,30,44]]];
 const WORDS = {rnb:["Hours","Slow Burn","After Dark","Velvet","Late Text"],trap:["Pressure","No Sleep","Run It","Heat Check","Cold Steps"],lofi:["Sunday","Window Seat","Rain Tape","Soft Focus","Notebook"],house:["Lights On","Floor Plan","All Night","Pulse","Second Wind"]};
 
-let state = {palette:[], genre:"rnb", auto:"rnb", key:9, minor:true, bpm:78, title:"", compl:"", photo:null, fx:{}};
+let state = {palette:[], genre:"rnb", auto:"rnb", key:9, minor:true, bpm:78, title:"", compl:"", photo:null, fx:{}, edge:null, side:"A"};
 
 // ---------- colour maths ----------
 function rgb2hsl([r,g,b]){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0;const l=(mx+mn)/2;
@@ -203,7 +205,9 @@ function features(pal){
   return {L,S,contrast,vivid,lead,auto:classify(L,S,contrast),key:keyOf(lead),minor:L<.5||S<.12};
 }
 function decide(pal,keepGenre){
-  const {L,S,contrast,vivid,lead,auto,key,minor}=features(pal);
+  let {L,S,contrast,vivid,lead,auto,key,minor}=features(pal);
+  // on the B-side the song comes from the nearest other reading (see steadiness)
+  const b=state.side==="B"&&state.edge&&state.edge.bside;if(b){auto=b.genre;key=b.key;minor=b.minor}
   const genre=keepGenre||auto,g=GENRES[genre];
   const bpm=Math.round(g.bpm[0]+(g.bpm[1]-g.bpm[0])*Math.min(1,S*1.6));
   state.fx={L,S,contrast,vivid,lead};
@@ -312,11 +316,23 @@ function relight(img,gain=1,warm=0){const c=document.createElement("canvas");c.w
   x.putImageData(im,0,0);return c}
 function readFit(img){const f=features(analyse(img));return {genre:f.auto,key:f.key,minor:f.minor,L:f.L,S:f.S,contrast:f.contrast,lead:f.lead.name}}
 const GAINS=[.6,.7,.8,.9,1,1.1,1.2,1.3,1.4];
+// ---------- how sure is the song? ----------
+// Reads the photo again under six small light changes: a bit darker or brighter, a bit warmer or cooler.
+// If any of them gives a different song, the fit sits near one of the lines in classify() or keyOf(),
+// and the other song that comes up most is its B-side. experiments/edge_test.py checks whether this
+// warning comes before the real song changes in the lighting sweep.
+const PROBES=[[.9,0],[.95,0],[1.05,0],[1.1,0],[1,-.05],[1,.05]];
+const sameSong=(a,b)=>a.genre===b.genre&&a.key===b.key&&a.minor===b.minor;
+function steadiness(img,base){const src=img.width>480||img.height>480?shrink(img,480):img;base=base||readFit(img);
+  const other={};let held=0;
+  for(const [g,w] of PROBES){const r=readFit(relight(src,g,w));if(sameSong(r,base)){held++;continue}
+    const k=`${r.genre} ${r.key} ${r.minor}`;(other[k]=other[k]||{genre:r.genre,key:r.key,minor:r.minor,n:0}).n++}
+  return {held,of:PROBES.length,bside:Object.values(other).sort((a,b)=>b.n-a.n)[0]||null}}
 function lightCheck(img){const src=img.width>480?shrink(img,480):img;return GAINS.map(g=>({gain:g,...readFit(relight(src,g))}))}
 function shrink(img,m){const r=m/Math.max(img.width,img.height),c=document.createElement("canvas");c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext("2d").drawImage(img,0,0,c.width,c.height);return c}
 
 // offline render, used by tests
-window.__ff={state:()=>state,classify,analyse,drawFit,setBg:v=>BG_DE=v,setWall:v=>WALL=v,get SAMPLE(){return SAMPLE},relight,readFit,lightCheck,render:async(sec=4)=>{const ctx=new OfflineAudioContext(1,44100*sec,44100),m=setupAudio(ctx);let i=0,t=0;const sx=60/state.bpm/4;while(t<sec-.5){schedule(ctx,m,i,t);t+=sx;i++}
+window.__ff={state:()=>state,classify,analyse,drawFit,setBg:v=>BG_DE=v,setWall:v=>WALL=v,get SAMPLE(){return SAMPLE},relight,readFit,lightCheck,steadiness,render:async(sec=4)=>{const ctx=new OfflineAudioContext(1,44100*sec,44100),m=setupAudio(ctx);let i=0,t=0;const sx=60/state.bpm/4;while(t<sec-.5){schedule(ctx,m,i,t);t+=sx;i++}
   const b=await ctx.startRendering(),d=b.getChannelData(0);let s=0,bad=0;for(const v of d){if(!isFinite(v))bad++;s+=v*v}return{rms:Math.sqrt(s/d.length),bad}}};
 
 // ---------- equalizer ----------
@@ -340,24 +356,36 @@ function card(){
   x.font="italic 400 38px \"Instrument Serif\", Georgia, serif";x.fillStyle="#c9ced0";
   const cw=state.compl.split(" ");line="";let yy=box+172;for(const w of cw){const t=line?line+" "+w:w;if(x.measureText(t).width>W-120){x.fillText(line,60,yy);yy+=40;line=w;if(yy>H-110)break}else line=t}if(yy<=H-110)x.fillText(line,60,yy);
   x.fillStyle=state.fx.lead.hsl[2]<.22?"#f4f4f4":acc;x.fillRect(60,H-58,60,10);x.fillStyle="#e0e2de";x.font="800 26px Archivo, Inter, sans-serif";x.textAlign="right";x.fillText("FIT FREQUENCY",W-60,H-44);x.textAlign="left";
+  const ab=sides();if(ab){x.fillStyle="#c9ced0";x.font="600 24px Archivo, Inter, sans-serif";x.fillText(`${state.side==="B"?"A-SIDE":"B-SIDE"}  ·  ${songText(state.side==="B"?ab.a:ab.b).toUpperCase()}`,140,H-46)}
   try{$("cardImg").src=c.toDataURL("image/jpeg",.9)}catch(e){}
 }
 
 // ---------- UI ----------
+const songText=s=>`${GENRES[s.genre].name} in ${NOTES[s.key]} ${s.minor?"minor":"major"}`;
+// the A-side is what the photo reads as, the B-side the nearest other song (null when the song is steady)
+function sides(){const e=state.edge;if(!e||!e.bside)return null;return {a:e.song,b:e.bside}}
+function readPhoto(img){const pal=analyse(img),f=features(pal),song={genre:f.auto,key:f.key,minor:f.minor};
+  state.side="A";state.edge={...steadiness(img,song),song};decide(pal)}
 function render(){
   $("mGenre").textContent=GENRES[state.genre].name;$("mBpm").textContent=state.bpm+" BPM";$("mKey").textContent=`${NOTES[state.key]} ${state.minor?"minor":"major"}`;
   $("compl").textContent=state.compl;
+  const e=state.edge,ab=sides();
+  $("edge").textContent=!e?"":!ab?`Steady: the same song came back under all ${e.of} small changes of light.`
+    :state.side==="B"?`Playing the B-side. The photo itself reads as ${songText(ab.a)}.`
+    :`Close to the line: the song held under ${e.held} of ${e.of} small changes of light. Its B-side is ${songText(ab.b)}.`;
+  $("bside").hidden=!ab;$("bside").setAttribute("aria-pressed",state.side==="B");$("bside").textContent=state.side==="B"?"Back to the A-side":"Play the B-side";
   $("sw").innerHTML=state.palette.map(p=>`<span style="flex:${p.share};background:${hex(p.rgb)};color:${p.hsl[2]>.55?"#111":"#fff"}">${p.name}</span>`).join("");
   $("genres").innerHTML=Object.entries(GENRES).map(([k,g])=>`<button class="chip" type="button" data-g="${k}" aria-pressed="${k===state.genre}">${g.name}${k===state.auto?" (auto)":""}</button>`).join("");
   card();
 }
 $("genres").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;decide(state.palette,b.dataset.g);render()});
 $("play").addEventListener("click",toggle);
-$("wall").addEventListener("click",e=>{WALL=WALL==="full"?"off":"full";e.currentTarget.setAttribute("aria-pressed",WALL==="full");if(state.photo){decide(analyse(state.photo));render()}});
+$("wall").addEventListener("click",e=>{WALL=WALL==="full"?"off":"full";e.currentTarget.setAttribute("aria-pressed",WALL==="full");if(state.photo){readPhoto(state.photo);render()}});
+$("bside").addEventListener("click",()=>{state.side=state.side==="B"?"A":"B";decide(state.palette);render()});
 $("clip").addEventListener("click",clip);
 $("copy").addEventListener("click",async()=>{const t=`${state.title} (${GENRES[state.genre].name}, ${state.bpm} BPM, ${NOTES[state.key]} ${state.minor?"minor":"major"}). ${state.compl} Made with Fit Frequency.`;
   try{await navigator.clipboard.writeText(t);$("copied").textContent="Copied"}catch(e){$("copied").textContent=t}});
-function load(img,sample){state.photo=img;decide(analyse(img));render();$("hint").textContent=sample?"Sample fit shown. Long-press (phone) or right-click (laptop) the card to save it.":"Your fit. Long-press (phone) or right-click (laptop) the card to save it."}
+function load(img,sample){state.photo=img;readPhoto(img);render();$("hint").textContent=sample?"Sample fit shown. Long-press (phone) or right-click (laptop) the card to save it.":"Your fit. Long-press (phone) or right-click (laptop) the card to save it."}
 $("file").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{load(im,false);URL.revokeObjectURL(u)};im.src=u});
 
 // sample fit: a drawn outfit so the page works before any upload
