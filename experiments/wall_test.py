@@ -1,18 +1,18 @@
-"""Wall test: can the wall behind the outfit undo bad light, and what does that cost?
+"""wall test: can the wall behind the outfit undo bad light, and what does it cost?
 
   python -m experiments.wall_test      # writes results/wall.json
 
-Reads the same four drawn outfits as lighting_test.py three ways:
-  off   the photo as it is (what the app did before)
-  cast  scale each colour channel until the wall is grey, keeping its brightness
-  full  the same, then also scale until the wall is as bright as a pale wall (228 of 255)
+reads the same four drawn outfits as lighting_test.py three ways:
+  off   the photo as is (what the app did before)
+  cast  scale each colour channel until the wall is grey, keep its brightness
+  full  same, then also scale until the wall is as bright as a pale wall (228 of 255)
 
-Each way gets three scores per outfit:
+each way gets three scores per outfit:
   exposure  song changes as every pixel goes from 0.5x to 1.5x (lower is better)
-  tint      warm or cool casts that keep the song, of 6 (higher is better)
-  rooms     walls of other colours that keep the song, of 5 (higher is better)
-The room score is the price of using the wall: a real beige wall looks just like
-a white wall under a warm lamp, so evening one out also shifts the other.
+  tint      warm or cool casts that keep the song, out of 6 (higher is better)
+  rooms     walls of other colours that keep the song, out of 5 (higher is better)
+the room score is what using the wall costs you: a real beige wall looks just like a white
+wall under a warm lamp, so fixing one also shifts the other.
 """
 import json
 import pathlib

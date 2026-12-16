@@ -1,6 +1,6 @@
-# Checks the "White wall behind me" switch. Usage: python tests/test_wall.py index.html
-# With it on, a pastel outfit photographed at 0.6x brightness or under a warm lamp must get
-# the same song as the well lit photo. With it off, the app must read the photo as before.
+# checks the "White wall behind me" switch. usage: python tests/test_wall.py index.html
+# on: a pastel outfit shot at 0.6x brightness or under a warm lamp has to get
+# the same song as the well lit photo. off: the app reads the photo like before.
 import sys, pathlib
 from playwright.sync_api import sync_playwright
 

@@ -1,11 +1,11 @@
-"""Draws assets/edge.png (and a dark version) from the results the edge test saves.
+"""draws assets/edge.png (and a dark one) from what the edge test saves
 
   python -m experiments.edge_test   # writes results/edge.json
   python chart_edge.py              # writes assets/edge.svg, assets/edge.png, assets/edge-dark.png
 
-One row per outfit, one square per brightness from 0.5x to 1.5x. A gold square is a reading the
-app flagged as close to the line. A tick between two squares is a place where the song really
-changed. Same plain SVG to PNG route as chart_wall.py.
+one row per outfit, one square per brightness from 0.5x to 1.5x. gold square = a reading the app
+flagged as close to the line. a tick between two squares = the song actually changed there.
+same svg to png route as chart_wall.py
 """
 import json
 import pathlib

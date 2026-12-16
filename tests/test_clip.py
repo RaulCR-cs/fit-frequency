@@ -1,4 +1,4 @@
-# Records a 15s house clip in headless Chromium and saves it. Usage: python tests/test_clip.py index.html <out_dir>
+# records a 15s house clip in headless chromium and saves it. usage: python tests/test_clip.py index.html <out_dir>
 import sys, pathlib
 from playwright.sync_api import sync_playwright
 page_path = pathlib.Path(sys.argv[1]).resolve().as_uri(); out = pathlib.Path(sys.argv[2])

@@ -1,7 +1,7 @@
-# Checks the "close to the line" warning and the B-side button. Usage: python tests/test_edge.py index.html
-# The sample outfit holds its song under every small light change, so it gets no B-side.
-# The bright outfit's lightness sits on the major and minor line, so it must get a B-side,
-# and pressing "Play the B-side" must switch the song to it and back.
+# checks the "close to the line" warning and the b-side button. usage: python tests/test_edge.py index.html
+# the sample outfit keeps its song under every small light change, so no b-side.
+# the bright outfit's lightness sits right on the major/minor line, so it has to get a b-side,
+# and "Play the B-side" has to switch the song to it and back.
 import sys, pathlib
 from playwright.sync_api import sync_playwright
 

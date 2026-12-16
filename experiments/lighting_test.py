@@ -1,11 +1,11 @@
-"""Lighting test: does the same outfit get the same song in different light?
+"""lighting test: does the same outfit get the same song in different light?
 
   python -m experiments.lighting_test      # writes results/lighting.json
 
-Runs the page's own analyse() and genre rule in headless Chromium on four drawn
-test outfits. Each outfit is read again with every pixel scaled from 0.5x to 1.5x
-(a darker or brighter photo) and with a warm or cool colour cast. Nothing about
-the clothes changes, so in a perfect reader the genre and key would never move.
+runs the page's own analyse() and genre rule in headless chromium on four drawn test outfits.
+each one gets read again with every pixel scaled from 0.5x to 1.5x (darker or brighter photo)
+and with a warm or cool cast. the clothes don't change, so a perfect reader would never move
+the genre or key.
 """
 import json
 import pathlib
@@ -31,7 +31,7 @@ NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 
 
 def stable_range(rows, base):
-    """Widest run of gains around 1.0 where genre, key and mode all match the untouched photo."""
+    """widest run of gains around 1.0 where genre, key and mode all match the untouched photo"""
     same = [r["genre"] == base["genre"] and r["key"] == base["key"] and r["minor"] == base["minor"] for r in rows]
     i = j = next(k for k, r in enumerate(rows) if r["gain"] == 1.0)
     while i > 0 and same[i - 1]:

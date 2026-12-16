@@ -1,9 +1,9 @@
-"""Draws assets/wall.png (and a dark version) from the results the wall test saves.
+"""draws assets/wall.png (and a dark one) from what the wall test saves
 
   python -m experiments.wall_test   # writes results/wall.json
   python chart_wall.py              # writes assets/wall.svg, assets/wall.png, assets/wall-dark.png
 
-The chart is plain SVG built from the numbers; Playwright turns it into PNGs, 400px wide at 3x.
+plain svg from the numbers, playwright turns it into pngs, 400px wide at 3x
 """
 import json
 import pathlib
@@ -26,7 +26,7 @@ BAR, ROW = 14, 22
 
 
 def bar_path(x0, x1, y, h, r=4):
-    """Bar growing right from the baseline: rounded at the data end, square at the baseline."""
+    """bar growing right from the baseline, rounded at the data end, square at the baseline"""
     r = min(r, (x1 - x0) / 2, h / 2)
     if x1 - x0 < 1:
         return ""
