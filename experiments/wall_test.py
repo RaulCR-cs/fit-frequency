@@ -2,17 +2,10 @@
 
   python -m experiments.wall_test      # writes results/wall.json
 
-reads the same four drawn outfits as lighting_test.py three ways:
-  off   the photo as is (what the app did before)
-  cast  scale each colour channel until the wall is grey, keep its brightness
-  full  same, then also scale until the wall is as bright as a pale wall (228 of 255)
-
-each way gets three scores per outfit:
-  exposure  song changes as every pixel goes from 0.5x to 1.5x (lower is better)
-  tint      warm or cool casts that keep the song, out of 6 (higher is better)
-  rooms     walls of other colours that keep the song, out of 5 (higher is better)
-the room score is what using the wall costs you: a real beige wall looks just like a white
-wall under a warm lamp, so fixing one also shifts the other.
+same four outfits as lighting_test.py, read three ways: off (photo as is), cast (even out the
+wall's colour) and full (also make the wall as bright as a pale wall). each gets scored on
+brightness changes, warm and cool casts, and other wall colours. that last one is the cost,
+a beige wall looks just like a white one under a warm lamp.
 """
 import json
 import pathlib

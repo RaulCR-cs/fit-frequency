@@ -1,11 +1,10 @@
-"""draws assets/edge.png (and a dark one) from what the edge test saves
+"""draws assets/edge.png (and a dark one) from results/edge.json
 
-  python -m experiments.edge_test   # writes results/edge.json
-  python chart_edge.py              # writes assets/edge.svg, assets/edge.png, assets/edge-dark.png
+  python -m experiments.edge_test
+  python chart_edge.py
 
-one row per outfit, one square per brightness from 0.5x to 1.5x. gold square = a reading the app
-flagged as close to the line. a tick between two squares = the song actually changed there.
-same svg to png route as chart_wall.py
+one row per outfit, one square per brightness from 0.5x to 1.5x. gold square = the app said
+close to the line. a tick between two squares = the song actually changed there.
 """
 import json
 import pathlib

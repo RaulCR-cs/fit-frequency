@@ -1,18 +1,11 @@
-"""edge test: does the app's "close to the line" warning actually show up before real song changes?
+"""edge test: does the "close to the line" warning actually show up before real song changes?
 
   python -m experiments.edge_test      # writes results/edge.json
 
-the app reads every photo again under six small light changes (steadiness() in index.html). if any
-of them gives a different song it warns the fit is close to the line and names the other song as
-the b-side. this checks that warning against the lighting sweep: the four drawn outfits at every
-brightness from 0.5x to 1.5x in 0.05 steps, plus six warm and cool casts, white wall switch off and on.
-
-for every spot where the song really changes (one brightness step to the next, or the well lit
-photo vs a cast) it asks two things:
-  warned  was the reading on either side already flagged as close to the line?
-  b-side  did the new song match the b-side that flagged reading named?
-it also counts false alarms: readings flagged close to the line where neither neighbouring step
-changed the song.
+runs the four drawn outfits through the lighting sweep (0.5x to 1.5x brightness plus warm and
+cool casts, wall switch off and on). for every spot where the song really changes it checks if
+the reading next to it was already flagged, and if the new song was the b-side it named. also
+counts false alarms.
 """
 import json
 import pathlib
