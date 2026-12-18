@@ -60,7 +60,7 @@ def svg(data, t):
             xc = x0 + j * step + step / 2
             out.append(f'<text x="{xc:.2f}" y="{ay + 8}" font-size="10.5" text-anchor="middle" fill="{t["ink2"]}">{g:g}x</text>')
     off = tot["off"]
-    out.append(f'<text x="{LEFT}" y="{H - 26}" font-size="11" fill="{t["ink2"]}">Switch off, warm and cool casts included: {off["warned"]} of {off["changes"]} changes</text>')
+    out.append(f'<text x="{LEFT}" y="{H - 26}" font-size="11" fill="{t["ink2"]}">Switch off, warm and cool tints included: {off["warned"]} of {off["changes"]} changes</text>')
     out.append(f'<text x="{LEFT}" y="{H - 11}" font-size="11" fill="{t["ink2"]}">were warned, and {off["bside"]} landed on the B-side the app had named.</text>')
     out.append("</svg>")
     return "\n".join(out)

@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* looks like a 7 inch single sleeve made from your fit. accent is the fit's strongest colour */
-:root{color-scheme:light dark;--bg:light-dark(#e0e2de,#111315);--ink:light-dark(#0f0f12,#e0e2de);--soft:light-dark(#d3d6d1,#1c1f22);--line:light-dark(#bfc4bf,#2f3438);--mute:light-dark(#4c5157,#a7aeb2);--acc:light-dark(#5f7a85,#99adb6);--serif:"Instrument Serif",Georgia,serif}
+:root{color-scheme:light dark;--bg:light-dark(#efdfe3,#240a13);--ink:light-dark(#240a13,#efdfe3);--soft:light-dark(#e3ccd2,#2e121b);--line:light-dark(#d4b6be,#3d1b26);--mute:light-dark(#5e2d3a,#c49aa5);--acc:light-dark(#a3324f,#d66a89);--serif:"Instrument Serif",Georgia,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -35,10 +35,10 @@ h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height
 .strip b{font-weight:600;font-size:14px;margin-right:auto}
 .strip a{display:flex;align-items:center;min-height:44px;font-size:14px;color:var(--mute);text-decoration:none}
 .strip a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-.strip a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:#5f7a85;text-decoration-thickness:2px;text-underline-offset:6px}
-.strip a:focus-visible{outline:3px solid #5f7a85;outline-offset:2px}
+.strip a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:#a3324f;text-decoration-thickness:2px;text-underline-offset:6px}
+.strip a:focus-visible{outline:3px solid #a3324f;outline-offset:2px}
 .plate{margin:0}
-.plate img{display:block;width:100%;height:auto;border:1px solid #99adb6;border-radius:4px;background:#e0e2de}
+.plate img{display:block;width:100%;height:auto;border:1px solid #d66a89;border-radius:4px;background:#efdfe3}
 .plate figcaption{font-size:13px;color:var(--mute);margin-top:8px;line-height:1.45}
 @media(max-width:760px){
   .top{grid-template-columns:minmax(0,1fr)}
@@ -72,7 +72,7 @@ label.up input{position:absolute;opacity:0;width:1px;height:1px}
 .sw{display:flex;height:40px;border-radius:2px;overflow:hidden}
 .sw span{flex:1;display:flex;align-items:flex-end;padding:4px 6px;font-size:13px;white-space:nowrap;overflow:hidden}
 .eq{display:flex;gap:4px;height:44px;align-items:flex-end}
-.eq i{flex:1;background:var(--acc);height:8%;border-radius:2px;transition:height .08s}
+.eq i{flex:1;background:var(--acc);height:100%;border-radius:2px;transform:scaleY(.08);transform-origin:bottom;transition:transform .08s}
 .how{max-width:1240px;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px 32px;border-top:1.5px solid var(--line)}
 .how h2{font-size:26px;margin-bottom:6px}.how p{margin:0;color:var(--mute)}
 .note{font-size:13px;color:var(--mute)}
@@ -330,25 +330,25 @@ window.__ff={state:()=>state,classify,analyse,drawFit,setBg:v=>BG_DE=v,setWall:v
 
 // ---------- equalizer ----------
 const eq=$("eq");eq.innerHTML=Array.from({length:16},()=>"<i></i>").join("");const bars=[...eq.children];
-function draw(){if(an&&playing){const d=new Uint8Array(an.frequencyBinCount);an.getByteFrequencyData(d);bars.forEach((b,i)=>b.style.height=Math.max(6,d[i+1]/255*100)+"%")}else bars.forEach(b=>b.style.height="8%");requestAnimationFrame(draw)}
+function draw(){if(an&&playing){const d=new Uint8Array(an.frequencyBinCount);an.getByteFrequencyData(d);bars.forEach((b,i)=>b.style.transform="scaleY("+Math.max(.06,d[i+1]/255)+")")}else bars.forEach(b=>b.style.transform="scaleY(.08)");requestAnimationFrame(draw)}
 requestAnimationFrame(draw);
 
 // ---------- card ----------
 function card(){
   const c=$("card"),x=c.getContext("2d"),W=1080,H=1350,pal=state.palette,acc=hex(state.fx.lead.rgb);
   document.documentElement.style.setProperty("--acc",acc);
-  x.fillStyle="#111315";x.fillRect(0,0,W,H);
+  x.fillStyle="#240a13";x.fillRect(0,0,W,H);
   const ph=state.photo,box=960;if(ph){const r=Math.min(ph.width,ph.height);const cw0=ph.width,ch0=ph.height,tw=Math.min(cw0,ch0*W/box),th=tw*box/W;x.drawImage(ph,(cw0-tw)/2,(ch0-th)/2,tw,th,0,0,W,box)}
   const sh=x.createLinearGradient(0,box-320,0,box);sh.addColorStop(0,"rgba(0,0,0,0)");sh.addColorStop(1,"rgba(0,0,0,.75)");x.fillStyle=sh;x.fillRect(0,box-320,W,320);
   let px=0;pal.forEach(p=>{const w=W*p.share;x.fillStyle=hex(p.rgb);x.fillRect(px,box,w+1,46);px+=w});
-  x.fillStyle="#e0e2de";x.font="400 112px \"Instrument Serif\", Georgia, serif";x.textBaseline="alphabetic";
+  x.fillStyle="#efdfe3";x.font="400 112px \"Instrument Serif\", Georgia, serif";x.textBaseline="alphabetic";
   const words=state.title.split(" ");let line="",y=box-150;const lines=[];words.forEach(w=>{const t=line?line+" "+w:w;if(x.measureText(t).width>W-120&&line){lines.push(line);line=w}else line=t});lines.push(line);
   lines.slice(-2).forEach((l,i,a)=>x.fillText(l,60,box-40-(a.length-1-i)*104));
-  x.fillStyle="#e0e2de";x.font="800 32px Archivo, Inter, sans-serif";
+  x.fillStyle="#efdfe3";x.font="800 32px Archivo, Inter, sans-serif";
   x.fillText(`${GENRES[state.genre].name.toUpperCase()}  ·  ${state.bpm} BPM  ·  ${NOTES[state.key]} ${state.minor?"MINOR":"MAJOR"}`,60,box+120);
   x.font="italic 400 38px \"Instrument Serif\", Georgia, serif";x.fillStyle="#c9ced0";
   const cw=state.compl.split(" ");line="";let yy=box+172;for(const w of cw){const t=line?line+" "+w:w;if(x.measureText(t).width>W-120){x.fillText(line,60,yy);yy+=40;line=w;if(yy>H-110)break}else line=t}if(yy<=H-110)x.fillText(line,60,yy);
-  x.fillStyle=state.fx.lead.hsl[2]<.22?"#f4f4f4":acc;x.fillRect(60,H-58,60,10);x.fillStyle="#e0e2de";x.font="800 26px Archivo, Inter, sans-serif";x.textAlign="right";x.fillText("FIT FREQUENCY",W-60,H-44);x.textAlign="left";
+  x.fillStyle=state.fx.lead.hsl[2]<.22?"#f4f4f4":acc;x.fillRect(60,H-58,60,10);x.fillStyle="#efdfe3";x.font="800 26px Archivo, Inter, sans-serif";x.textAlign="right";x.fillText("FIT FREQUENCY",W-60,H-44);x.textAlign="left";
   const ab=sides();if(ab){x.fillStyle="#c9ced0";x.font="600 24px Archivo, Inter, sans-serif";x.fillText(`${state.side==="B"?"A-SIDE":"B-SIDE"}  ·  ${songText(state.side==="B"?ab.a:ab.b).toUpperCase()}`,140,H-46)}
   try{$("cardImg").src=c.toDataURL("image/jpeg",.9)}catch(e){}
 }

@@ -11,13 +11,13 @@ import pathlib
 LABELS = {"off": "Photo as it is", "cast": "Wall colour evened out", "full": "Wall colour and brightness"}
 PANELS = [
     ("exposure_changes", "Song changes, photo 0.5x to 1.5x bright", "fewer is better"),
-    ("tint_kept", "Warm or cool casts that keep the song", "more is better"),
+    ("tint_kept", "Warm or cool tints that keep the song", "more is better"),
     ("rooms_kept", "Other wall colours that keep the song", "more is better"),
 ]
 
 THEMES = {
-    "light": dict(surface="#e0e2de", ink="#0f0f12", ink2="#55585c", grid="#c9ccc7", series="#5f7a85", pick="#a7802f"),
-    "dark": dict(surface="#0f0f12", ink="#e0e2de", ink2="#9a9d9f", grid="#2a2b2f", series="#99adb6", pick="#c9a04a"),
+    "light": dict(surface="#efdfe3", ink="#240a13", ink2="#5e2d3a", grid="#d4b6be", series="#a3324f", pick="#a07820"),
+    "dark": dict(surface="#240a13", ink="#efdfe3", ink2="#c49aa5", grid="#3d1b26", series="#d66a89", pick="#c4952a"),
 }
 
 W, LEFT, RIGHT = 400, 16, 384
