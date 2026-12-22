@@ -68,7 +68,7 @@ experiments/       the lighting, wall and B-side tests above
 results/           what the experiments saved: lighting.json, wall.json, edge.json
 chart_wall.py      draws assets/wall.png and wall-dark.png from results/wall.json
 chart_edge.py      draws assets/edge.png and edge-dark.png from results/edge.json
-tests/             run on every push
+tests/             run on every push, and one checks the numbers on this page against results/
 assets/            banner and charts
 og.png             link preview image
 banner.webp        smaller copy of the banner for the page
