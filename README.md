@@ -50,16 +50,16 @@ Under a warm lamp though, a beige wall looks just like a white one. With the fix
 
 Some fits sit right on the edge between two songs. So the app checks itself: it reads every photo again a bit darker, brighter, warmer and cooler, and if any of those gives a different song it says the fit is close to the line and names that song as the B-side. The bright outfit gets House in C minor, which is exactly what it turned into in slightly darker or cooler light.
 
-`python -m experiments.edge_test` checks if the warning actually means anything.
+`python -m experiments.edge_test` checks if the warning actually means anything. It takes four drawn outfits from dark to bright, then tints them warm and cool, and looks at whether the photo before each song change already had the warning.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/edge-dark.png">
-  <img src="assets/edge.png" width="400" alt="Rows of squares, one per photo brightness from 0.5x to 1.5x, for four outfits. With the white wall switch off, all 8 song changes fall on or next to squares the app had flagged, and the pastel row is flagged almost all the way across. With the switch on, 3 of 3 changes were flagged. With warm and cool tints included, 17 of 18 changes were warned and 10 landed on the B-side the app had named.">
+  <img src="assets/edge.png" width="400" alt="Rows of squares, one per photo brightness from 0.5x to 1.5x, for four outfits. With the white wall switch off, the square before each of the 8 song changes was flagged, and the pastel row is flagged almost all the way across. With the switch on, 3 of 3 changes had a warning first. With the switch off and warm and cool tints included, 16 of 18 changes came after a warning and 9 were the B-side the app had named.">
 </picture>
 
-With the wall switch off there were 18 song changes and the app had warned about 17 of them. 10 turned into the exact B-side it named. The one it missed was a much stronger cool tint than the check tries.
+With the wall switch off there were 18 song changes and the app had warned before 16 of them. 9 turned into the exact B-side it named. The two it missed were cool tints on the olive outfit.
 
-It does warn a lot though. Most of the false alarms are the pastel outfit, which really is that fragile.
+It does warn a lot though. It gave 40 warnings and 24 of them had no song change right after, 13 of those on the pastel outfit. It's also only four drawings, not real photos, and a change here means a new genre or key. I didn't check the melody or tempo.
 
 ## Project layout
 ```

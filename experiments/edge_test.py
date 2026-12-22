@@ -4,7 +4,7 @@
 
 runs the four drawn outfits through the lighting sweep (0.5x to 1.5x brightness plus warm and
 cool casts, wall switch off and on). for every spot where the song really changes it checks if
-the reading next to it was already flagged, and if the new song was the b-side it named. also
+the photo before it was already flagged, and if the new song was the b-side it named. also
 counts false alarms.
 """
 import json
@@ -41,25 +41,18 @@ def flagged(r):
 
 
 def score(rows, tints):
-    """song changes in the sweep, how many got warned about, how many landed on the named b-side"""
-    changes = []
-    for a, c in zip(rows, rows[1:]):
-        if not same(a, c):
-            changes.append({"kind": "exposure", "from": a["gain"], "to": c["gain"], "song_from": song(a), "song_to": song(c),
-                            "warned": flagged(a) or flagged(c),
-                            "bside": same(c, a["bside"]) or same(a, c["bside"])})
+    """walk from the darkest photo to the brightest, then from the well lit one to each tint. a warning
+    only counts if the photo before the change had it, and it's a false alarm if the next song is the same"""
     base = next(r for r in rows if r["gain"] == 1.0)
-    for t in tints:
-        if not same(t, base):
-            changes.append({"kind": "tint", "from": 0, "to": t["warm"], "song_from": song(base), "song_to": song(t),
-                            "warned": flagged(base) or flagged(t),
-                            "bside": same(t, base["bside"]) or same(base, t["bside"])})
-    quiet = 0
-    for i, r in enumerate(rows):
-        nb = rows[max(0, i - 1):i] + rows[i + 1:i + 2]
-        if flagged(r) and all(same(r, n) for n in nb):
-            quiet += 1
-    return {"changes": changes, "flagged": sum(flagged(r) for r in rows), "readings": len(rows), "false_alarms": quiet}
+    steps = [("exposure", a, c) for a, c in zip(rows, rows[1:])] + [("tint", base, t) for t in tints]
+    changes = []
+    for kind, a, c in steps:
+        if not same(a, c):
+            at = "gain" if kind == "exposure" else "warm"
+            changes.append({"kind": kind, "from": a[at], "to": c[at], "song_from": song(a), "song_to": song(c),
+                            "warned": flagged(a), "bside": same(c, a["bside"])})
+    return {"changes": changes, "steps": len(steps), "warnings": sum(flagged(a) for _, a, _ in steps),
+            "false_alarms": sum(flagged(a) and same(a, c) for _, a, c in steps)}
 
 
 def main():
@@ -83,7 +76,7 @@ def main():
                 print(f"{name:<34} well lit: {song(base)} held {base['held']}/{base['of']}"
                       f"{' (B-side ' + song(base['bside']) + ')' if base['bside'] else ''}")
                 print(f"   {len(ch)} changes, {sum(c['warned'] for c in ch)} warned, {sum(c['bside'] for c in ch)} on the B-side | "
-                      f"flagged {s['flagged']}/{s['readings']} readings, {s['false_alarms']} false alarms")
+                      f"{s['warnings']} warnings in {s['steps']} steps, {s['false_alarms']} false alarms")
                 for c in ch:
                     print(f"     {c['kind']:<8} {c['from']:>5} -> {c['to']:<5} {c['song_from']:<16} -> {c['song_to']:<16}"
                           f" warned={c['warned']} bside={c['bside']}")
@@ -95,11 +88,11 @@ def main():
         rs = [x for x in out["results"] if x["mode"] == mode]
         ch = [c for x in rs for c in x["changes"]]
         t = {"changes": len(ch), "warned": sum(c["warned"] for c in ch), "bside": sum(c["bside"] for c in ch),
-             "flagged": sum(x["flagged"] for x in rs), "readings": sum(x["readings"] for x in rs),
+             "steps": sum(x["steps"] for x in rs), "warnings": sum(x["warnings"] for x in rs),
              "false_alarms": sum(x["false_alarms"] for x in rs)}
         out["totals"][mode] = t
         print(f"wall {mode:<4} totals: {t['changes']} changes, {t['warned']} warned, {t['bside']} on the B-side, "
-              f"flagged {t['flagged']}/{t['readings']}, {t['false_alarms']} false alarms")
+              f"{t['warnings']} warnings in {t['steps']} steps, {t['false_alarms']} false alarms")
     pathlib.Path("results/edge.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     print("saved results/edge.json")
 

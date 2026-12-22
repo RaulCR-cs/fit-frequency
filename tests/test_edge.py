@@ -5,6 +5,23 @@
 import sys, pathlib
 from playwright.sync_api import sync_playwright
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from experiments.edge_test import score
+
+
+def photo(key, held, bside=None, gain=1.0, warm=0):
+    side = None if bside is None else dict(genre="house", key=bside, minor=False)
+    return dict(genre="house", key=key, minor=False, held=held, of=6, bside=side, gain=gain, warm=warm)
+
+
+# a warning on the photo after the change is too late, so it can't count
+late = score([photo(0, 6, gain=0.95), photo(5, 3, 0)], [])
+assert (late["changes"][0]["warned"], late["changes"][0]["bside"]) == (False, False), late
+early = score([photo(0, 3, 5, gain=0.95), photo(5, 6)], [])
+assert (early["changes"][0]["warned"], early["changes"][0]["bside"], early["false_alarms"]) == (True, True, 0), early
+quiet = score([photo(0, 3, 5, gain=0.95), photo(0, 6)], [])
+assert (quiet["changes"], quiet["warnings"], quiet["false_alarms"]) == ([], 1, 1), quiet
+
 BRIGHT = dict(top="#e8492c", hood="#c93a22", legs="#2846c8", belt="#1f39a8", shoe="#fbfbfb", stripe="#f5d23a")
 LOAD = """fit => new Promise(r => { const ff = __ff, c = ff.drawFit({...ff.SAMPLE, ...fit}), im = new Image();
   im.onload = () => { load(im, false); r() }; im.src = c.toDataURL() })"""

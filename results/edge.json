@@ -73,13 +73,13 @@
      "to": -0.1,
      "song_from": "rnb D minor",
      "song_to": "rnb D# minor",
-     "warned": true,
-     "bside": true
+     "warned": false,
+     "bside": false
     }
    ],
-   "flagged": 2,
-   "readings": 21,
-   "false_alarms": 0,
+   "steps": 26,
+   "warnings": 2,
+   "false_alarms": 1,
    "exposure": [
     {
      "gain": 0.5,
@@ -389,8 +389,8 @@
     "bside": null
    },
    "changes": [],
-   "flagged": 0,
-   "readings": 21,
+   "steps": 26,
+   "warnings": 0,
    "false_alarms": 0,
    "exposure": [
     {
@@ -786,9 +786,9 @@
      "bside": false
     }
    ],
-   "flagged": 19,
-   "readings": 21,
-   "false_alarms": 12,
+   "steps": 26,
+   "warnings": 24,
+   "false_alarms": 13,
    "exposure": [
     {
      "gain": 0.5,
@@ -1240,9 +1240,9 @@
      "bside": true
     }
    ],
-   "flagged": 9,
-   "readings": 21,
-   "false_alarms": 5,
+   "steps": 26,
+   "warnings": 14,
+   "false_alarms": 10,
    "exposure": [
     {
      "gain": 0.5,
@@ -1607,8 +1607,8 @@
     "bside": null
    },
    "changes": [],
-   "flagged": 0,
-   "readings": 21,
+   "steps": 26,
+   "warnings": 0,
    "false_alarms": 0,
    "exposure": [
     {
@@ -1899,8 +1899,8 @@
     "bside": null
    },
    "changes": [],
-   "flagged": 0,
-   "readings": 21,
+   "steps": 26,
+   "warnings": 0,
    "false_alarms": 0,
    "exposure": [
     {
@@ -2216,12 +2216,12 @@
      "song_from": "lofi C# major",
      "song_to": "lofi A minor",
      "warned": true,
-     "bside": true
+     "bside": false
     }
    ],
-   "flagged": 8,
-   "readings": 21,
-   "false_alarms": 3,
+   "steps": 26,
+   "warnings": 7,
+   "false_alarms": 4,
    "exposure": [
     {
      "gain": 0.5,
@@ -2561,9 +2561,9 @@
     "bside": null
    },
    "changes": [],
-   "flagged": 3,
-   "readings": 21,
-   "false_alarms": 3,
+   "steps": 26,
+   "warnings": 2,
+   "false_alarms": 2,
    "exposure": [
     {
      "gain": 0.5,
@@ -2858,18 +2858,18 @@
  "totals": {
   "off": {
    "changes": 18,
-   "warned": 17,
-   "bside": 10,
-   "flagged": 30,
-   "readings": 84,
-   "false_alarms": 17
+   "warned": 16,
+   "bside": 9,
+   "steps": 104,
+   "warnings": 40,
+   "false_alarms": 24
   },
   "full": {
    "changes": 3,
    "warned": 3,
-   "bside": 2,
-   "flagged": 11,
-   "readings": 84,
+   "bside": 1,
+   "steps": 104,
+   "warnings": 9,
    "false_alarms": 6
   }
  }
