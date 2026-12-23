@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fit Frequency</title>
-<meta name="description" content="Fit Frequency turns a photo of an outfit into a short beat. It reads the outfit's colours, picks a key, tempo and genre, plays a loop, gives a colour-theory compliment and makes a release-style card you can save.">
+<meta name="description" content="Fit Frequency turns a photo of an outfit into a short beat. It reads the outfit's colors, picks a key, tempo and genre, plays a loop, gives a color-theory compliment and makes a release-style card you can save.">
 <meta property="og:title" content="Fit Frequency">
-<meta property="og:description" content="Fit Frequency turns a photo of an outfit into a short beat. It reads the outfit's colours, picks a key, tempo and genre, plays a loop, gives a colour-theory compliment and makes a release-style card you can save.">
+<meta property="og:description" content="Fit Frequency turns a photo of an outfit into a short beat. It reads the outfit's colors, picks a key, tempo and genre, plays a loop, gives a color-theory compliment and makes a release-style card you can save.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://raulcr-cs.github.io/fit-frequency/">
 <meta property="og:image" content="https://raulcr-cs.github.io/fit-frequency/og.png">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* looks like a 7 inch single sleeve made from your fit. accent is the fit's strongest colour */
+/* looks like a 7 inch single sleeve made from your fit. accent is the fit's strongest color */
 :root{color-scheme:light dark;--bg:light-dark(#efdfe3,#240a13);--ink:light-dark(#240a13,#efdfe3);--soft:light-dark(#e3ccd2,#2e121b);--line:light-dark(#d4b6be,#3d1b26);--mute:light-dark(#5e2d3a,#c49aa5);--acc:light-dark(#a3324f,#d66a89);--serif:"Instrument Serif",Georgia,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -88,7 +88,7 @@ label.up input{position:absolute;opacity:0;width:1px;height:1px}
 <header class="band top">
   <div>
     <h1>Fit Frequency</h1>
-    <p>Drop a photo of your fit. It reads the colours, writes a beat in the right key, and tells you what's working.</p>
+    <p>Drop a photo of your fit. It reads the colors, writes a beat in the right key, and tells you what's working.</p>
   </div>
   <figure class="plate"><picture><source media="(max-width: 760px)" srcset="banner-phone.webp" width="1000" height="424"><img src="banner.webp" width="1600" height="900" fetchpriority="high" alt="Rows of rounded columns in olive, ink, sage and graphite. Each column is one 16th note over two bars, as tall as it is loud. The app turned its sample outfit into an R&amp;B beat at 73 BPM in D minor, from an outfit that was 55% olive, 27% ink, 10% sage and 8% graphite."></picture>
     <figcaption>Rendered in Blender from the beat the app made for its sample outfit.</figcaption></figure>
@@ -106,7 +106,7 @@ label.up input{position:absolute;opacity:0;width:1px;height:1px}
     </div>
     <div class="row wallrow">
       <button class="chip" id="wall" type="button" aria-pressed="false" aria-describedby="wallNote">White wall behind me</button>
-      <span class="note" id="wallNote">Turn on if the wall is plain white or light grey. The app then reads the wall like a light meter, so a dim room or a warm lamp doesn't change your song.</span>
+      <span class="note" id="wallNote">Turn on if the wall is plain white or light gray. The app then reads the wall like a light meter, so a dim room or a warm lamp doesn't change your song.</span>
     </div>
     <div class="meta"><div><small>Genre</small><b id="mGenre">R&amp;B</b></div><div><small>Tempo</small><b id="mBpm">78 BPM</b></div><div><small>Key</small><b id="mKey">A minor</b></div></div>
     <div class="row edgerow"><span class="note" id="edge" role="status"></span><button class="chip" id="bside" type="button" aria-pressed="false" hidden>Play the B-side</button></div>
@@ -123,9 +123,9 @@ label.up input{position:absolute;opacity:0;width:1px;height:1px}
 </main>
 
 <section class="band how">
-  <div><h2>Colours become a key</h2><p>Your main colour picks the key, so a red fit and a blue fit sound different. Dark or muted fits go minor, bright ones go major.</p></div>
+  <div><h2>Colors become a key</h2><p>Your main color picks the key, so a red fit and a blue fit sound different. Dark or muted fits go minor, bright ones go major.</p></div>
   <div><h2>Vibe becomes a genre</h2><p>Dark and muted reads as R&amp;B or trap, soft and light as lo-fi, bright and bold as house. Switch it any time.</p></div>
-  <div><h2>The palette plays the melody</h2><p>Each colour in the fit becomes a note in the hook, in the order it shows up most.</p></div>
+  <div><h2>The palette plays the melody</h2><p>Each color in the fit becomes a note in the hook, in the order it shows up most.</p></div>
   <div><h2>Your photo stays on your device</h2><p>Everything runs in your browser. Nothing is uploaded anywhere.</p></div>
 </section>
 
@@ -144,7 +144,7 @@ const WORDS = {rnb:["Hours","Slow Burn","After Dark","Velvet","Late Text"],trap:
 
 let state = {palette:[], genre:"rnb", auto:"rnb", key:9, minor:true, bpm:78, title:"", compl:"", photo:null, fx:{}, edge:null, side:"A"};
 
-// ---------- colour maths ----------
+// ---------- color maths ----------
 function rgb2hsl([r,g,b]){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0;const l=(mx+mn)/2;
   if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return [h,s,l]}
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
@@ -156,7 +156,7 @@ function lab(c){const f=v=>{v/=255;return v>.04045?((v+.055)/1.055)**2.4:v/12.92
   const X=(.4124*r+.3576*g+.1805*b)/.95047,Y=.2126*r+.7152*g+.0722*b,Z=(.0193*r+.1192*g+.9505*b)/1.08883,h=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;
   return [116*h(Y)-16,500*(h(X)-h(Y)),200*(h(Y)-h(Z))]}
 let BG_DE=15;
-// WALL: "off" reads the photo as is, "cast" only evens out the wall's colour (keeps its brightness),
+// WALL: "off" reads the photo as is, "cast" only evens out the wall's color (keeps its brightness),
 // "full" also sets its brightness to WALL_TARGET. gains are capped so a dark wall can't blow the clothes out.
 let WALL="off";const WALL_TARGET=228,WALL_CAP=[.6,2];
 function wallFix(bg){if(WALL==="off")return null;const m=(bg[0]+bg[1]+bg[2])/3||1;
@@ -187,7 +187,7 @@ function analyse(img){
 // ---------- palette -> music + words ----------
 // the genre rule on its own so the genre map and the tests use exactly what decide() uses
 const classify=(L,S,contrast)=>S>.32&&L>.3?"house":L>.6?"lofi":L<.32&&contrast>.5?"trap":"rnb";
-// the strongest colour's hue picks the root note. a black, grey or white fit has no real hue:
+// the strongest color's hue picks the root note. a black, gray or white fit has no real hue:
 // its "hue" is camera noise and moved the key up to 5 semitones in the lighting test, so it gets a fixed root (A).
 const NEUTRAL_KEY=9;
 const keyOf=lead=>lead.chroma<.12?NEUTRAL_KEY:Math.round(lead.hsl[0]/30)%12;
@@ -214,15 +214,15 @@ function compliment(pal,L,S,contrast,vivid){
   const neutral=pal.filter(c=>c.chroma<.12).reduce((a,c)=>a+c.share,0),names=pal.slice(0,3).map(c=>c.name.toLowerCase());
   let base;
   if(vivid.length>=2){const h=vivid.map(c=>c.hsl[0]),gap=hueGap(h[0],h[1]);
-    base=gap<25?`Tonal ${vivid[0].name.toLowerCase()} on ${vivid[1].name.toLowerCase()}. Sticking to one colour family like this looks expensive.`
-      :gap<60?`${vivid[0].name} and ${vivid[1].name.toLowerCase()} sit side by side on the colour wheel, so the whole fit flows.`
-      :gap>150?`${vivid[0].name} and ${vivid[1].name.toLowerCase()} are opposites on the colour wheel. It works because you kept everything else calm.`
+    base=gap<25?`Tonal ${vivid[0].name.toLowerCase()} on ${vivid[1].name.toLowerCase()}. Sticking to one color family like this looks expensive.`
+      :gap<60?`${vivid[0].name} and ${vivid[1].name.toLowerCase()} sit side by side on the color wheel, so the whole fit flows.`
+      :gap>150?`${vivid[0].name} and ${vivid[1].name.toLowerCase()} are opposites on the color wheel. It works because you kept everything else calm.`
       :`${vivid[0].name} and ${vivid[1].name.toLowerCase()} is a confident mix most people wouldn't try.`}
   else if(L>.68&&pal.some(c=>c.chroma>.06))base=`Soft ${names[0]} with ${names[1]||"light neutrals"}. Pastels this gentle are easy to get wrong, and you got them right.`;
   else if(neutral>.6)base=`A clean ${names[0]} and ${names[1]||names[0]} base. Sharp neutrals like these keep the focus on the cut and on you.`;
   else base=`The ${names[0]} carries this fit and everything else backs it up.`;
   const loud=vivid.length>=2&&hueGap(vivid[0].hsl[0],vivid[1].hsl[0])>60;
-  const tail=loud?" Two strong colours, and neither one drowns out the other.":contrast>.55?" The contrast between light and dark makes it stand out from across the room.":contrast<.2?" Low contrast keeps it soft and easy.":" Light and dark are balanced, so nothing fights for attention.";
+  const tail=loud?" Two strong colors, and neither one drowns out the other.":contrast>.55?" The contrast between light and dark makes it stand out from across the room.":contrast<.2?" Low contrast keeps it soft and easy.":" Light and dark are balanced, so nothing fights for attention.";
   return base+tail;
 }
 
@@ -251,7 +251,7 @@ function schedule(ctx,out,i,t){
   // chords
   if(s===0)chord.forEach(n=>tone(ctx,out,G==="house"?"sawtooth":"triangle",freq(root+12+n),t,spb*3.5,G==="house"?.05:.08,G==="lofi"?900:1800));
   if(G==="house"&&s%4===2)chord.forEach(n=>tone(ctx,out,"sawtooth",freq(root+12+n),t,.12,.05,2200));
-  // hook: palette colours -> scale degrees
+  // hook: palette colors -> scale degrees
   const pal=state.palette,sc=SCALE[mode];
   if(pal.length&&[0,3,6,10,12].includes(s)&&bar%2===1){const c=pal[[0,3,6,10,12].indexOf(s)%pal.length];const deg=Math.floor(c.hsl[0]/360*7)%7,oct=c.hsl[2]>.6?12:0;
     tone(ctx,out,"square",freq(root+24+sc[deg]+oct),t,spb*.45,.05,G==="lofi"?1400:3000)}

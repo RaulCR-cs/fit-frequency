@@ -28,7 +28,7 @@ assert all(c["warned"] for c in brightness), "the alt text says every one of the
 
 quotes = [
     f"{plain['changes']} song changes across brightness, {plain['tints']} of {tints} tints keep the song, {plain['rooms']} of {rooms} walls keep it.",
-    f"Wall colour and brightness fixed: {fixed['changes']} changes, {fixed['tints']} of {tints}, {fixed['rooms']} of {rooms}.",
+    f"Wall color and brightness fixed: {fixed['changes']} changes, {fixed['tints']} of {tints}, {fixed['rooms']} of {rooms}.",
     f"It cut the song changes from {plain['changes']} to {fixed['changes']}, and every warm and cool tint kept the song ({fixed['tints']} of {tints}, up from {plain['tints']}).",
     f"only {fixed['rooms']} of {rooms} outfit and wall combos kept their song.",
     f"the square before each of the {len(brightness)} song changes was flagged",

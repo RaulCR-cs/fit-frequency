@@ -8,11 +8,11 @@ needs playwright for the pngs
 import json
 import pathlib
 
-LABELS = {"off": "Photo as it is", "cast": "Wall colour evened out", "full": "Wall colour and brightness"}
+LABELS = {"off": "Photo as it is", "cast": "Wall color evened out", "full": "Wall color and brightness"}
 PANELS = [
     ("exposure_changes", "Song changes, photo 0.5x to 1.5x bright", "fewer is better"),
     ("tint_kept", "Warm or cool tints that keep the song", "more is better"),
-    ("rooms_kept", "Other wall colours that keep the song", "more is better"),
+    ("rooms_kept", "Other wall colors that keep the song", "more is better"),
 ]
 
 THEMES = {
@@ -48,7 +48,7 @@ def svg(data, t):
            f'<rect width="{W}" height="{H}" fill="{t["surface"]}"/>',
            f'<text x="{LEFT}" y="24" font-size="15" font-weight="600" fill="{t["ink"]}">Using the wall to correct the light</text>',
            f'<text x="{LEFT}" y="43" font-size="11.5" fill="{t["ink2"]}">Four drawn outfits, each read three ways. Totals across all four.</text>',
-           f'<text x="{LEFT}" y="59" font-size="11.5" fill="{t["ink2"]}">The wall fix steadies the light but trips on coloured walls.</text>']
+           f'<text x="{LEFT}" y="59" font-size="11.5" fill="{t["ink2"]}">The wall fix steadies the light but trips on colored walls.</text>']
     for p, (key, title, better) in enumerate(PANELS):
         py = top + p * panel_h
         mx = maxes[key]
