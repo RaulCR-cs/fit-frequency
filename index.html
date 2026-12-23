@@ -142,7 +142,7 @@ const NOTES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
 const NAMED = [["Midnight",[22,24,38]],["Jet",[18,18,18]],["Charcoal",[54,54,58]],["Graphite",[82,82,86]],["Stone",[128,124,118]],["Bone",[226,218,200]],["Cloud",[238,240,242]],["Navy",[30,42,86]],["Denim",[70,96,140]],["Sky",[140,186,222]],["Olive",[98,102,50]],["Sage",[150,170,140]],["Forest",[34,70,46]],["Rust",[160,74,40]],["Clay",[184,112,82]],["Sand",[206,182,140]],["Camel",[176,132,82]],["Mocha",[92,64,48]],["Cherry",[176,30,46]],["Coral",[240,120,100]],["Blush",[232,180,180]],["Lilac",[184,160,210]],["Plum",[94,48,86]],["Gold",[214,170,60]],["Lemon",[240,222,90]],["Tangerine",[240,130,40]],["Teal",[30,120,126]],["Mint",[170,220,190]],["Cobalt",[40,70,190]],["Powder",[198,214,236]],["Ice",[226,236,244]],["Ink",[32,38,56]],["Lavender",[206,196,232]],["Wine",[104,30,44]]];
 const WORDS = {rnb:["Hours","Slow Burn","After Dark","Velvet","Late Text"],trap:["Pressure","No Sleep","Run It","Heat Check","Cold Steps"],lofi:["Sunday","Window Seat","Rain Tape","Soft Focus","Notebook"],house:["Lights On","Floor Plan","All Night","Pulse","Second Wind"]};
 
-let state = {palette:[], genre:"rnb", auto:"rnb", key:9, minor:true, bpm:78, title:"", compl:"", photo:null, fx:{}, edge:null, side:"A"};
+let state = {palette:[], genre:"rnb", auto:"rnb", key:9, minor:true, manual:null, bpm:78, title:"", compl:"", photo:null, fx:{}, edge:null, side:"A"};
 
 // ---------- color maths ----------
 function rgb2hsl([r,g,b]){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0;const l=(mx+mn)/2;
@@ -199,11 +199,11 @@ function features(pal){
   const lead=(vivid.length?vivid:pal).slice().sort((a,b)=>b.chroma*b.share-a.chroma*a.share)[0];
   return {L,S,contrast,vivid,lead,auto:classify(L,S,contrast),key:keyOf(lead),minor:L<.5||S<.12};
 }
-function decide(pal,keepGenre){
+function decide(pal){
   let {L,S,contrast,vivid,lead,auto,key,minor}=features(pal);
   // on the b-side the song comes from the nearest other reading (see steadiness)
   const b=state.side==="B"&&state.edge&&state.edge.bside;if(b){auto=b.genre;key=b.key;minor=b.minor}
-  const genre=keepGenre||auto,g=GENRES[genre];
+  const genre=state.manual||auto,g=GENRES[genre];
   const bpm=Math.round(g.bpm[0]+(g.bpm[1]-g.bpm[0])*Math.min(1,S*1.6));
   state.fx={L,S,contrast,vivid,lead};
   Object.assign(state,{palette:pal,auto,genre,bpm,key,minor});
@@ -289,19 +289,26 @@ async function clip(){
   const type=CLIP_TYPES.find(t=>MediaRecorder.isTypeSupported(t))||"";
   const x=vc.getContext("2d");clipFrame(x,0);
   const stream=new MediaStream([...vc.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);
-  let rec;try{rec=new MediaRecorder(stream,type?{mimeType:type,videoBitsPerSecond:6e6,audioBitsPerSecond:160000}:{})}catch(e){note.textContent="This browser can't record clips. Try Chrome or Safari.";return}
+  let rec;try{rec=new MediaRecorder(stream,type?{mimeType:type,videoBitsPerSecond:6e6,audioBitsPerSecond:160000}:{})}catch(e){stream.getVideoTracks().forEach(t=>t.stop());note.textContent="This browser can't record clips. Try Chrome or Safari.";return}
   clipping=true;$("play").disabled=true;const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  const done=new Promise(r=>rec.onstop=r);
-  await startBeat();rec.start(1000);const t0=performance.now();
-  const loop=()=>{const p=Math.min(1,(performance.now()-t0)/(CLIP_SEC*1000));clipFrame(x,p);btn.textContent=`Recording… ${Math.ceil(CLIP_SEC*(1-p))}s`;
-    if(p<1)requestAnimationFrame(loop);else{rec.stop();stopBeat()}};
-  requestAnimationFrame(loop);
-  await done;stream.getVideoTracks().forEach(t=>t.stop());
-  const mime=rec.mimeType||type||"video/webm",ext=mime.includes("mp4")?"mp4":"webm",blob=new Blob(chunks,{type:mime});
-  const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=`fit-frequency-${state.title.toLowerCase().replace(/[^a-z0-9]+/g,"-")}.${ext}`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
-  window.__ff.lastClip={size:blob.size,type:mime};
-  btn.textContent="Save 15s clip";clipping=false;$("play").disabled=false;
-  note.textContent=ext==="mp4"?"Clip saved (MP4).":"Clip saved (WebM). Instagram wants MP4: open it in Chrome or Safari, or convert it first.";
+  const done=new Promise((ok,no)=>{rec.onstop=ok;rec.onerror=()=>no(new Error("recorder"))});
+  done.catch(()=>{});
+  let over=false;
+  try{
+    await startBeat();rec.start(1000);const t0=performance.now();
+    const loop=()=>{if(over)return;const p=Math.min(1,(performance.now()-t0)/(CLIP_SEC*1000));clipFrame(x,p);btn.textContent=`Recording… ${Math.ceil(CLIP_SEC*(1-p))}s`;
+      if(p<1)requestAnimationFrame(loop);else{rec.stop();stopBeat()}};
+    requestAnimationFrame(loop);
+    await done;
+    const mime=rec.mimeType||type||"video/webm",ext=mime.includes("mp4")?"mp4":"webm",blob=new Blob(chunks,{type:mime});
+    const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=`fit-frequency-${state.title.toLowerCase().replace(/[^a-z0-9]+/g,"-")}.${ext}`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+    window.__ff.lastClip={size:blob.size,type:mime};
+    note.textContent=ext==="mp4"?"Clip saved (MP4).":"Clip saved (WebM). Instagram wants MP4: open it in Chrome or Safari, or convert it first.";
+  }catch(e){note.textContent="The recording failed. Try again."}
+  finally{
+    over=true;if(rec.state!=="inactive")rec.stop();stopBeat();stream.getVideoTracks().forEach(t=>t.stop());
+    btn.textContent="Save 15s clip";clipping=false;$("play").disabled=false;
+  }
 }
 // ---------- lighting check: is the song about the clothes or about the light? ----------
 // gain scales every pixel (0.7 = a darker photo), warm pushes red up and blue down (negative = cooler, like shade)
@@ -371,14 +378,14 @@ function render(){
   $("genres").innerHTML=Object.entries(GENRES).map(([k,g])=>`<button class="chip" type="button" data-g="${k}" aria-pressed="${k===state.genre}">${g.name}${k===state.auto?" (auto)":""}</button>`).join("");
   card();
 }
-$("genres").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;decide(state.palette,b.dataset.g);render()});
+$("genres").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;state.manual=b.dataset.g===state.auto?null:b.dataset.g;decide(state.palette);render()});
 $("play").addEventListener("click",toggle);
 $("wall").addEventListener("click",e=>{WALL=WALL==="full"?"off":"full";e.currentTarget.setAttribute("aria-pressed",WALL==="full");if(state.photo){readPhoto(state.photo);render()}});
-$("bside").addEventListener("click",()=>{state.side=state.side==="B"?"A":"B";decide(state.palette);render()});
+$("bside").addEventListener("click",()=>{state.manual=null;state.side=state.side==="B"?"A":"B";decide(state.palette);render()});
 $("clip").addEventListener("click",clip);
 $("copy").addEventListener("click",async()=>{const t=`${state.title} (${GENRES[state.genre].name}, ${state.bpm} BPM, ${NOTES[state.key]} ${state.minor?"minor":"major"}). ${state.compl} Made with Fit Frequency.`;
   try{await navigator.clipboard.writeText(t);$("copied").textContent="Copied"}catch(e){$("copied").textContent=t}});
-function load(img,sample){state.photo=img;readPhoto(img);render();$("hint").textContent=sample?"Sample fit shown. Long-press (phone) or right-click (laptop) the card to save it.":"Your fit. Long-press (phone) or right-click (laptop) the card to save it."}
+function load(img,sample){state.manual=null;state.photo=img;readPhoto(img);render();$("hint").textContent=sample?"Sample fit shown. Long-press (phone) or right-click (laptop) the card to save it.":"Your fit. Long-press (phone) or right-click (laptop) the card to save it."}
 $("file").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{load(im,false);URL.revokeObjectURL(u)};im.src=u});
 
 // sample fit: a drawn outfit so the page works before any upload
