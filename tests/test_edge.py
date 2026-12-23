@@ -43,6 +43,11 @@ with sync_playwright() as p:
     if bs[:2] != ["House", "C minor"] or bs[4] != "Back to the A-side": fails.append("B-side button did not switch to C minor")
     pg.click("#bside"); back = pg.evaluate(READ); print("back:", back)
     if back[:2] != a[:2]: fails.append("pressing it again did not return to the A-side")
+    # the wall switch already evens out the light, so only the four small changes are worth trying
+    pg.click("#wall"); pg.evaluate(LOAD, {}); on = pg.evaluate(READ); print("wall on:", on)
+    if "all 4 small changes" not in on[2]: fails.append("wall on: expected a steady song over 4 checks")
+    pg.click("#wall"); pg.evaluate(LOAD, {}); off = pg.evaluate(READ); print("wall off:", off)
+    if "all 6 small changes" not in off[2]: fails.append("wall off: expected a steady song over 6 checks")
     b.close()
 fails += errs
 print("fails:", fails)
