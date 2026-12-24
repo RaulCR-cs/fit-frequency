@@ -372,9 +372,9 @@ function render(){
   $("mGenre").textContent=GENRES[state.genre].name;$("mBpm").textContent=state.bpm+" BPM";$("mKey").textContent=`${NOTES[state.key]} ${state.minor?"minor":"major"}`;
   $("compl").textContent=state.compl;
   const e=state.edge,ab=sides();
-  $("edge").textContent=!e?"":!ab?`Steady: the same song came back under all ${e.of} small changes of light.`
+  $("edge").textContent=!e?"":(state.manual?`You picked the genre. This check is about the photo's own read, ${songText(e.song)}. `:"")+(!ab?`Steady: the same song came back under all ${e.of} small changes of light.`
     :state.side==="B"?`Playing the B-side. The photo itself reads as ${songText(ab.a)}.`
-    :`Close to the line: the song held under ${e.held} of ${e.of} small changes of light. Its B-side is ${songText(ab.b)}.`;
+    :`Close to the line: the song held under ${e.held} of ${e.of} small changes of light. Its B-side is ${songText(ab.b)}.`);
   $("bside").hidden=!ab;$("bside").setAttribute("aria-pressed",state.side==="B");$("bside").textContent=state.side==="B"?"Back to the A-side":"Play the B-side";
   $("sw").innerHTML=state.palette.map(p=>`<span style="flex:${p.share};background:${hex(p.rgb)};color:${p.hsl[2]>.55?"#111":"#fff"}">${p.name}</span>`).join("");
   $("genres").innerHTML=Object.entries(GENRES).map(([k,g])=>`<button class="chip" type="button" data-g="${k}" aria-pressed="${k===state.genre}">${g.name}${k===state.auto?" (auto)":""}</button>`).join("");

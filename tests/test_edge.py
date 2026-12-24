@@ -43,6 +43,12 @@ with sync_playwright() as p:
     if bs[:2] != ["House", "C minor"] or bs[4] != "Back to the A-side": fails.append("B-side button did not switch to C minor")
     pg.click("#bside"); back = pg.evaluate(READ); print("back:", back)
     if back[:2] != a[:2]: fails.append("pressing it again did not return to the A-side")
+    # the check reads the photo's own genre, so a picked genre has to say so
+    pg.click('[data-g="rnb"]'); picked = pg.evaluate(READ); print("picked:", picked)
+    if not picked[2].startswith("You picked the genre. This check is about the photo's own read, House in C major."):
+        fails.append("picked genre: the message should say it is about the photo's own read")
+    pg.click('[data-g="house"]')
+    if pg.evaluate(READ)[2] != a[2]: fails.append("back on the auto genre the message should be as before")
     # the wall switch already evens out the light, so only the four small changes are worth trying
     pg.click("#wall"); pg.evaluate(LOAD, {}); on = pg.evaluate(READ); print("wall on:", on)
     if "all 4 small changes" not in on[2]: fails.append("wall on: expected a steady song over 4 checks")

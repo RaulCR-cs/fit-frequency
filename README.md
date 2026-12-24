@@ -59,7 +59,7 @@ Some fits sit right on the edge between two songs. So the app checks itself: it 
 
 With the wall switch off there were 18 song changes and the app had warned before 16 of them. 9 turned into the exact B-side it named. The two it missed were cool tints on the olive outfit.
 
-It does warn a lot though. It gave 40 warnings and 24 of them had no song change right after, 13 of those on the pastel outfit. It's also only four drawings, not real photos, and a change here means a new genre or key. I didn't check the melody or tempo.
+It does warn a lot though. It gave 40 warnings and 24 of them had no song change right after, 13 of those on the pastel outfit. With the switch on it gave 6 warnings and 3 had no change after. It's also only four drawings, not real photos, and a change here means a new genre or key. I didn't check the melody or tempo.
 
 ## Project layout
 ```

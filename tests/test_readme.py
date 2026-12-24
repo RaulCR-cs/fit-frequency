@@ -35,6 +35,7 @@ quotes = [
     f"{on['warned']} of {on['changes']} changes had a warning first.",
     f"{off['warned']} of {off['changes']} changes came after a warning and {off['bside']} were the B-side the app had named.",
     f"there were {off['changes']} song changes and the app had warned before {off['warned']} of them. {off['bside']} turned into the exact B-side it named.",
+    f"With the switch on it gave {on['warnings']} warnings and {on['false_alarms']} had no change after.",
     f"It gave {off['warnings']} warnings and {off['false_alarms']} of them had no song change right after, {by_fit['off', 'Pastel']['false_alarms']} of those on the pastel outfit.",
 ]
 missing = [q for q in quotes if q not in README]
