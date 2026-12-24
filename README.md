@@ -48,7 +48,7 @@ Under a warm lamp though, a beige wall looks just like a white one. With the fix
 
 ## How sure is the song?
 
-Some fits sit right on the edge between two songs. So the app checks itself: it reads every photo again a bit darker, brighter, warmer and cooler, and if any of those gives a different song it says the fit is close to the line and names that song as the B-side. With the wall switch on the photo's already evened out, so it skips the two bigger brightness steps. That cuts a lot of false warnings but misses the odd real one. The bright outfit gets House in C minor, which is exactly what it turned into in slightly darker or cooler light.
+Some fits sit right on the edge between two songs. So the app checks itself: it reads every photo again a bit darker, brighter, warmer and cooler, and if any of those gives a different song it says the fit is close to the line and names that song as the B-side. With the wall switch on the photo's already evened out, so it skips the two bigger brightness steps. That means fewer false warnings, but a change that only shows up in those two steps gets no warning. The bright outfit gets House in C minor, which is exactly what it turned into in slightly darker or cooler light.
 
 `python -m experiments.edge_test` checks if the warning actually means anything. It takes four drawn outfits from dark to bright, then tints them warm and cool, and looks at whether the photo before each song change already had the warning.
 

@@ -358,7 +358,7 @@ function card(){
   x.font="italic 400 38px \"Instrument Serif\", Georgia, serif";x.fillStyle="#c9ced0";
   const cw=state.compl.split(" ");line="";let yy=box+172;for(const w of cw){const t=line?line+" "+w:w;if(x.measureText(t).width>W-120){x.fillText(line,60,yy);yy+=40;line=w;if(yy>H-110)break}else line=t}if(yy<=H-110)x.fillText(line,60,yy);
   x.fillStyle=state.fx.lead.hsl[2]<.22?"#f4f4f4":acc;x.fillRect(60,H-58,60,10);x.fillStyle="#efdfe3";x.font="800 26px Archivo, Inter, sans-serif";x.textAlign="right";x.fillText("FIT FREQUENCY",W-60,H-44);x.textAlign="left";
-  const ab=sides();if(ab){x.fillStyle="#c9ced0";x.font="600 24px Archivo, Inter, sans-serif";x.fillText(`${state.side==="B"?"A-SIDE":"B-SIDE"}  ·  ${songText(state.side==="B"?ab.a:ab.b).toUpperCase()}`,140,H-46)}
+  const ab=state.manual?null:sides();if(ab){x.fillStyle="#c9ced0";x.font="600 24px Archivo, Inter, sans-serif";x.fillText(`${state.side==="B"?"A-SIDE":"B-SIDE"}  ·  ${songText(state.side==="B"?ab.a:ab.b).toUpperCase()}`,140,H-46)}
   try{$("cardImg").src=c.toDataURL("image/jpeg",.9)}catch(e){}
 }
 
@@ -372,9 +372,9 @@ function render(){
   $("mGenre").textContent=GENRES[state.genre].name;$("mBpm").textContent=state.bpm+" BPM";$("mKey").textContent=`${NOTES[state.key]} ${state.minor?"minor":"major"}`;
   $("compl").textContent=state.compl;
   const e=state.edge,ab=sides();
-  $("edge").textContent=!e?"":(state.manual?`You picked the genre. This check is about the photo's own read, ${songText(e.song)}. `:"")+(!ab?`Steady: the same song came back under all ${e.of} small changes of light.`
+  $("edge").textContent=!e?"":(state.manual&&state.side==="B"?`You picked the genre, and the key comes from the B-side. The photo itself reads as ${songText(e.song)}.`:(state.manual?`You picked the genre. This check is about the photo's own read, ${songText(e.song)}. `:"")+(!ab?`Steady: the same song came back under all ${e.of} small changes of light.`
     :state.side==="B"?`Playing the B-side. The photo itself reads as ${songText(ab.a)}.`
-    :`Close to the line: the song held under ${e.held} of ${e.of} small changes of light. Its B-side is ${songText(ab.b)}.`);
+    :`Close to the line: the song held under ${e.held} of ${e.of} small changes of light. Its B-side is ${songText(ab.b)}.`));
   $("bside").hidden=!ab;$("bside").setAttribute("aria-pressed",state.side==="B");$("bside").textContent=state.side==="B"?"Back to the A-side":"Play the B-side";
   $("sw").innerHTML=state.palette.map(p=>`<span style="flex:${p.share};background:${hex(p.rgb)};color:${p.hsl[2]>.55?"#111":"#fff"}">${p.name}</span>`).join("");
   $("genres").innerHTML=Object.entries(GENRES).map(([k,g])=>`<button class="chip" type="button" data-g="${k}" aria-pressed="${k===state.genre}">${g.name}${k===state.auto?" (auto)":""}</button>`).join("");

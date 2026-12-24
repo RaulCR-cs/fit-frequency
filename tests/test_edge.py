@@ -25,6 +25,10 @@ assert (quiet["changes"], quiet["warnings"], quiet["false_alarms"]) == ([], 1, 1
 BRIGHT = dict(top="#e8492c", hood="#c93a22", legs="#2846c8", belt="#1f39a8", shoe="#fbfbfb", stripe="#f5d23a")
 LOAD = """fit => new Promise(r => { const ff = __ff, c = ff.drawFit({...ff.SAMPLE, ...fit}), im = new Image();
   im.onload = () => { load(im, false); r() }; im.src = c.toDataURL() })"""
+# every line the card draws, so the test can see what gets saved
+CARD = """() => { const proto = CanvasRenderingContext2D.prototype, real = proto.fillText, out = [];
+  proto.fillText = function (t, ...a) { out.push(t); return real.call(this, t, ...a) };
+  try { card() } finally { proto.fillText = real } return out.filter(t => /^[AB]-SIDE/.test(t)) }"""
 READ = "[mGenre.textContent, mKey.textContent, edge.textContent, bside.hidden, bside.textContent]"
 
 page = pathlib.Path(sys.argv[1]).resolve().as_uri()
@@ -47,8 +51,18 @@ with sync_playwright() as p:
     pg.click('[data-g="rnb"]'); picked = pg.evaluate(READ); print("picked:", picked)
     if not picked[2].startswith("You picked the genre. This check is about the photo's own read, House in C major."):
         fails.append("picked genre: the message should say it is about the photo's own read")
+    # the b-side belongs to the photo's own song, so a card with a picked genre leaves it off
+    if pg.evaluate(CARD): fails.append(f"picked genre: the card still prints {pg.evaluate(CARD)}")
     pg.click('[data-g="house"]')
+    if pg.evaluate(CARD) != ["B-SIDE  ·  HOUSE IN C MINOR"]: fails.append(f"auto genre: the card prints {pg.evaluate(CARD)}")
     if pg.evaluate(READ)[2] != a[2]: fails.append("back on the auto genre the message should be as before")
+    # same again from the b-side
+    pg.click("#bside")
+    if pg.evaluate(CARD) != ["A-SIDE  ·  HOUSE IN C MAJOR"]: fails.append(f"b-side: the card prints {pg.evaluate(CARD)}")
+    pg.click('[data-g="rnb"]'); mixed = pg.evaluate(READ); print("picked on the B-side:", mixed)
+    if pg.evaluate(CARD): fails.append(f"picked on the b-side: the card still prints {pg.evaluate(CARD)}")
+    if "Playing the B-side" in mixed[2]: fails.append("picked on the b-side: it isn't playing the B-side any more")
+    pg.click("#bside")
     # the wall switch already evens out the light, so only the four small changes are worth trying
     pg.click("#wall"); pg.evaluate(LOAD, {}); on = pg.evaluate(READ); print("wall on:", on)
     if "all 4 small changes" not in on[2]: fails.append("wall on: expected a steady song over 4 checks")
