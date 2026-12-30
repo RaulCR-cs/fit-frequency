@@ -60,6 +60,7 @@ h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height
 .btn:focus-visible,.chip:focus-visible,label.up:focus-within{outline:3px solid var(--acc);outline-offset:3px}
 label.up{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
 label.up input{position:absolute;opacity:0;width:1px;height:1px}
+label.up:has(input:disabled),.chip:disabled,.sq:disabled,.side:disabled{opacity:.45;cursor:default}
 .chip{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:2px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .wallrow{flex-wrap:nowrap;align-items:center}.wallrow .chip{flex:none}@media(max-width:600px){.wallrow{flex-wrap:wrap}}
 .chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
@@ -302,6 +303,8 @@ function clipFrame(x,p){
   x.restore();
   x.fillStyle=state.fx.lead.hsl[2]<.22?"#f4f4f4":acc;x.fillRect(0,H-8,W*p,8);
 }
+// the clip reads the live card and beat, so whatever changes them is off until it's saved
+function lockInputs(on){clipping=on;for(const el of document.querySelectorAll("#play,#file,#wall,#bside,#mapBtn,#genres .chip,#mapGrid .sq,#mapSides .side"))el.disabled=on}
 async function clip(){
   if(clipping)return;const note=$("copied"),btn=$("clip");
   const vc=document.createElement("canvas");vc.width=1080;vc.height=1350;
@@ -311,24 +314,29 @@ async function clip(){
   const x=vc.getContext("2d");clipFrame(x,0);
   const stream=new MediaStream([...vc.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);
   let rec;try{rec=new MediaRecorder(stream,type?{mimeType:type,videoBitsPerSecond:6e6,audioBitsPerSecond:160000}:{})}catch(e){stream.getVideoTracks().forEach(t=>t.stop());note.textContent="This browser can't record clips. Try Chrome or Safari.";return}
-  clipping=true;$("play").disabled=true;const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  lockInputs(true);const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   const done=new Promise((ok,no)=>{rec.onstop=ok;rec.onerror=()=>no(new Error("recorder"))});
   done.catch(()=>{});
-  let over=false;
+  let over=false,left=false,end;
+  const stop=()=>{if(rec.state!=="inactive")rec.stop()};
+  // a hidden tab stops drawing frames, so the video would freeze
+  const away=()=>{if(document.hidden){left=true;stop()}};
   try{
     await startBeat();rec.start(1000);const t0=performance.now();
-    const loop=()=>{if(over)return;const p=Math.min(1,(performance.now()-t0)/(CLIP_SEC*1000));clipFrame(x,p);btn.textContent=`Recording… ${Math.ceil(CLIP_SEC*(1-p))}s`;
-      if(p<1)requestAnimationFrame(loop);else{rec.stop();stopBeat()}};
+    end=setTimeout(stop,CLIP_SEC*1000);document.addEventListener("visibilitychange",away);away();
+    const loop=()=>{if(over||rec.state==="inactive")return;const p=Math.min(1,(performance.now()-t0)/(CLIP_SEC*1000));clipFrame(x,p);btn.textContent=`Recording… ${Math.ceil(CLIP_SEC*(1-p))}s`;
+      if(p<1)requestAnimationFrame(loop)};
     requestAnimationFrame(loop);
     await done;
+    if(left){note.textContent="Recording stopped because you left the tab. Keep it open for all 15 seconds and try again.";return}
     const mime=rec.mimeType||type||"video/webm",ext=mime.includes("mp4")?"mp4":"webm",blob=new Blob(chunks,{type:mime});
     const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=`fit-frequency-${state.title.toLowerCase().replace(/[^a-z0-9]+/g,"-")}.${ext}`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
     window.__ff.lastClip={size:blob.size,type:mime};
     note.textContent=ext==="mp4"?"Clip saved (MP4).":"Clip saved (WebM). Instagram wants MP4: open it in Chrome or Safari, or convert it first.";
   }catch(e){note.textContent="The recording failed. Try again."}
   finally{
-    over=true;if(rec.state!=="inactive")rec.stop();stopBeat();stream.getVideoTracks().forEach(t=>t.stop());
-    btn.textContent="Save 15s clip";clipping=false;$("play").disabled=false;
+    over=true;clearTimeout(end);document.removeEventListener("visibilitychange",away);stop();stopBeat();stream.getVideoTracks().forEach(t=>t.stop());
+    btn.textContent="Save 15s clip";lockInputs(false);
   }
 }
 // ---------- lighting check: is the song about the clothes or about the light? ----------
