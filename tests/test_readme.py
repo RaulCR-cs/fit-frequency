@@ -36,7 +36,33 @@ quotes = [
     f"{off['warned']} of {off['changes']} changes came after a warning and {off['bside']} were the B-side the app had named.",
     f"there were {off['changes']} song changes and the app had warned before {off['warned']} of them. {off['bside']} turned into the exact B-side it named.",
     f"With the switch on it gave {on['warnings']} warnings and {on['false_alarms']} had no change after.",
-    f"It gave {off['warnings']} warnings and {off['false_alarms']} of them had no song change right after, {by_fit['off', 'Pastel']['false_alarms']} of those on the pastel outfit.",
+    f"It gave {off['warnings']} warnings and {off['false_alarms']} of them had no song change right after, {by_fit['off', 'Sample']['false_alarms']} of those on the olive outfit.",
+]
+
+# the light map section, worked out again from results/map.json
+maps = load("map")
+m_off, m_full = maps["summary"]["off"], maps["summary"]["full"]
+eight, six = m_off["rules"]["8 spots"], m_off["rules"]["6 spots"]
+kept = {r["fit"].split(" (")[0]: "".join(r["map"]).count("0") for r in maps["results"]["off"]}
+share = lambda part: f"{m_off[part] / m_off['changed_squares']:.0%}"
+quotes += [
+    f"The sample outfit keeps its song in {kept['Sample']} of the 77,",
+    f"the median outfit keeps its song in {m_off['median_hold']:.0%} of the squares. {m_off['hold_under_half']} of the {m_off['outfits']} lose it in more than half, and {m_off['hold_everywhere']} keep it everywhere.",
+    f"With the switch on the median is {m_full['median_hold']:.0%}, {m_full['hold_under_half']} lose it in more than half and {m_full['hold_everywhere']} keep it everywhere.",
+    f"the key was different in {share('changed_key')}, the genre in {share('changed_genre')} and major or minor in {share('changed_mode')}.",
+    f"of the {maps['squares_scored']} squares the warning never looks at, and {eight['shaky']} of the {m_off['outfits']} are. The old 6 reads warned about {six['caught']} of those.",
+    f"catches {eight['caught']}, and warns about {eight['solid_flagged']} of the {m_off['outfits'] - eight['shaky']} steady ones.",
+    f"it goes from {m_full['rules']['4 spots']['caught']} of {m_full['rules']['4 spots']['shaky']} to {m_full['rules']['8 spots']['caught']} of {m_full['rules']['8 spots']['shaky']},",
+    f"now warns on {eight['flagged']} of the {m_off['outfits']} outfits with the switch off, up from {six['flagged']}.",
+    f"It warned about {eight['caught']} of {eight['shaky']} shaky outfits and {eight['solid_flagged']} of the {m_off['outfits'] - eight['shaky']} others.",
+]
+
+# the second set of outfits, which the 8 reads weren't picked on
+c_off, c_full = (load("map_check")["summary"][m] for m in ("off", "full"))
+c8, c6 = c_off["rules"]["8 spots"], c_off["rules"]["6 spots"]
+quotes += [
+    f"The old 6 reads warned about {c6['caught']} of {c6['shaky']} shaky outfits there and the 8 warned about {c8['caught']}, plus {c8['solid_flagged']} of the {c_off['outfits'] - c8['shaky']} steady ones.",
+    f"it went from {c_full['rules']['4 spots']['caught']} of {c_full['rules']['4 spots']['shaky']} to {c_full['rules']['8 spots']['caught']} of {c_full['rules']['8 spots']['shaky']}.",
 ]
 missing = [q for q in quotes if q not in README]
 

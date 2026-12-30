@@ -44,9 +44,14 @@
     "genre": "rnb",
     "key": 2,
     "minor": true,
-    "held": 6,
-    "of": 6,
-    "bside": null
+    "held": 7,
+    "of": 8,
+    "bside": {
+     "genre": "rnb",
+     "key": 3,
+     "minor": true,
+     "n": 1
+    }
    },
    "changes": [
     {
@@ -64,8 +69,8 @@
      "to": -0.15,
      "song_from": "rnb D minor",
      "song_to": "rnb D# minor",
-     "warned": false,
-     "bside": false
+     "warned": true,
+     "bside": true
     },
     {
      "kind": "tint",
@@ -73,13 +78,13 @@
      "to": -0.1,
      "song_from": "rnb D minor",
      "song_to": "rnb D# minor",
-     "warned": false,
-     "bside": false
+     "warned": true,
+     "bside": true
     }
    ],
    "steps": 26,
-   "warnings": 2,
-   "false_alarms": 1,
+   "warnings": 24,
+   "false_alarms": 21,
    "exposure": [
     {
      "gain": 0.5,
@@ -87,8 +92,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -97,8 +102,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -107,9 +112,14 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
-     "bside": null
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "rnb",
+      "key": 2,
+      "minor": true,
+      "n": 1
+     }
     },
     {
      "gain": 0.65,
@@ -117,13 +127,13 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 6,
+     "held": 5,
+     "of": 8,
      "bside": {
       "genre": "rnb",
       "key": 2,
       "minor": true,
-      "n": 2
+      "n": 3
      }
     },
     {
@@ -132,13 +142,13 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 3,
-     "of": 6,
+     "held": 4,
+     "of": 8,
      "bside": {
       "genre": "rnb",
       "key": 9,
       "minor": true,
-      "n": 3
+      "n": 4
      }
     },
     {
@@ -147,9 +157,14 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 6,
-     "of": 6,
-     "bside": null
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "rnb",
+      "key": 9,
+      "minor": true,
+      "n": 1
+     }
     },
     {
      "gain": 0.8,
@@ -157,9 +172,14 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 6,
-     "of": 6,
-     "bside": null
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "rnb",
+      "key": 3,
+      "minor": true,
+      "n": 1
+     }
     },
     {
      "gain": 0.85,
@@ -167,9 +187,14 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 6,
-     "of": 6,
-     "bside": null
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "rnb",
+      "key": 3,
+      "minor": true,
+      "n": 1
+     }
     },
     {
      "gain": 0.9,
@@ -177,9 +202,14 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 6,
-     "of": 6,
-     "bside": null
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "rnb",
+      "key": 3,
+      "minor": true,
+      "n": 1
+     }
     },
     {
      "gain": 0.95,
@@ -187,9 +217,14 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 6,
-     "of": 6,
-     "bside": null
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "rnb",
+      "key": 3,
+      "minor": true,
+      "n": 1
+     }
     },
     {
      "gain": 1,
@@ -197,9 +232,14 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 6,
-     "of": 6,
-     "bside": null
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "rnb",
+      "key": 3,
+      "minor": true,
+      "n": 1
+     }
     },
     {
      "gain": 1.05,
@@ -207,9 +247,14 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 6,
-     "of": 6,
-     "bside": null
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "rnb",
+      "key": 3,
+      "minor": true,
+      "n": 1
+     }
     },
     {
      "gain": 1.1,
@@ -217,9 +262,14 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 6,
-     "of": 6,
-     "bside": null
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "rnb",
+      "key": 3,
+      "minor": true,
+      "n": 1
+     }
     },
     {
      "gain": 1.15,
@@ -227,9 +277,14 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 6,
-     "of": 6,
-     "bside": null
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "rnb",
+      "key": 3,
+      "minor": true,
+      "n": 1
+     }
     },
     {
      "gain": 1.2,
@@ -237,9 +292,14 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 6,
-     "of": 6,
-     "bside": null
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "rnb",
+      "key": 3,
+      "minor": true,
+      "n": 1
+     }
     },
     {
      "gain": 1.25,
@@ -247,9 +307,14 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 6,
-     "of": 6,
-     "bside": null
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "rnb",
+      "key": 3,
+      "minor": true,
+      "n": 1
+     }
     },
     {
      "gain": 1.3,
@@ -257,9 +322,14 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 6,
-     "of": 6,
-     "bside": null
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "rnb",
+      "key": 3,
+      "minor": true,
+      "n": 1
+     }
     },
     {
      "gain": 1.35,
@@ -267,9 +337,14 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 6,
-     "of": 6,
-     "bside": null
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "rnb",
+      "key": 3,
+      "minor": true,
+      "n": 1
+     }
     },
     {
      "gain": 1.4,
@@ -277,9 +352,14 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 6,
-     "of": 6,
-     "bside": null
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "rnb",
+      "key": 3,
+      "minor": true,
+      "n": 1
+     }
     },
     {
      "gain": 1.45,
@@ -287,9 +367,14 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 6,
-     "of": 6,
-     "bside": null
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "rnb",
+      "key": 3,
+      "minor": true,
+      "n": 1
+     }
     },
     {
      "gain": 1.5,
@@ -297,9 +382,14 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 6,
-     "of": 6,
-     "bside": null
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "rnb",
+      "key": 3,
+      "minor": true,
+      "n": 1
+     }
     }
    ],
    "tint": [
@@ -310,8 +400,13 @@
      "key": 3,
      "minor": true,
      "held": 6,
-     "of": 6,
-     "bside": null
+     "of": 8,
+     "bside": {
+      "genre": "rnb",
+      "key": 9,
+      "minor": true,
+      "n": 1
+     }
     },
     {
      "gain": 1,
@@ -319,13 +414,13 @@
      "genre": "rnb",
      "key": 3,
      "minor": true,
-     "held": 5,
-     "of": 6,
+     "held": 6,
+     "of": 8,
      "bside": {
       "genre": "rnb",
       "key": 2,
       "minor": true,
-      "n": 1
+      "n": 2
      }
     },
     {
@@ -334,13 +429,13 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 5,
-     "of": 6,
+     "held": 6,
+     "of": 8,
      "bside": {
       "genre": "rnb",
       "key": 3,
       "minor": true,
-      "n": 1
+      "n": 2
      }
     },
     {
@@ -349,8 +444,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -359,8 +454,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -369,9 +464,14 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 6,
-     "of": 6,
-     "bside": null
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "rnb",
+      "key": 1,
+      "minor": true,
+      "n": 1
+     }
     }
    ]
   },
@@ -384,8 +484,8 @@
     "genre": "rnb",
     "key": 9,
     "minor": true,
-    "held": 6,
-    "of": 6,
+    "held": 8,
+    "of": 8,
     "bside": null
    },
    "changes": [],
@@ -399,8 +499,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -409,8 +509,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -419,8 +519,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -429,8 +529,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -439,8 +539,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -449,8 +549,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -459,8 +559,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -469,8 +569,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -479,8 +579,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -489,8 +589,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -499,8 +599,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -509,8 +609,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -519,8 +619,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -529,8 +629,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -539,8 +639,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -549,8 +649,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -559,8 +659,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -569,8 +669,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -579,8 +679,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -589,8 +689,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -599,8 +699,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     }
    ],
@@ -611,8 +711,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -621,8 +721,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -631,8 +731,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -641,8 +741,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -651,8 +751,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -661,8 +761,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     }
    ]
@@ -677,7 +777,7 @@
     "key": 9,
     "minor": false,
     "held": 4,
-    "of": 6,
+    "of": 8,
     "bside": {
      "genre": "lofi",
      "key": 7,
@@ -787,8 +887,8 @@
     }
    ],
    "steps": 26,
-   "warnings": 24,
-   "false_alarms": 13,
+   "warnings": 25,
+   "false_alarms": 14,
    "exposure": [
     {
      "gain": 0.5,
@@ -796,8 +896,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 5,
-     "of": 6,
+     "held": 6,
+     "of": 8,
      "bside": {
       "genre": "rnb",
       "key": 1,
@@ -811,9 +911,14 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 6,
-     "of": 6,
-     "bside": null
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "rnb",
+      "key": 8,
+      "minor": true,
+      "n": 1
+     }
     },
     {
      "gain": 0.6,
@@ -821,8 +926,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 5,
-     "of": 6,
+     "held": 6,
+     "of": 8,
      "bside": {
       "genre": "rnb",
       "key": 8,
@@ -836,13 +941,13 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 5,
-     "of": 6,
+     "held": 6,
+     "of": 8,
      "bside": {
       "genre": "rnb",
       "key": 8,
       "minor": false,
-      "n": 1
+      "n": 2
      }
     },
     {
@@ -851,13 +956,13 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 6,
+     "held": 5,
+     "of": 8,
      "bside": {
-      "genre": "lofi",
-      "key": 9,
+      "genre": "rnb",
+      "key": 8,
       "minor": false,
-      "n": 1
+      "n": 2
      }
     },
     {
@@ -867,7 +972,7 @@
      "key": 9,
      "minor": true,
      "held": 3,
-     "of": 6,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 9,
@@ -882,7 +987,7 @@
      "key": 9,
      "minor": false,
      "held": 2,
-     "of": 6,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 9,
@@ -897,12 +1002,12 @@
      "key": 9,
      "minor": false,
      "held": 4,
-     "of": 6,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 8,
       "minor": false,
-      "n": 1
+      "n": 2
      }
     },
     {
@@ -912,12 +1017,12 @@
      "key": 9,
      "minor": false,
      "held": 4,
-     "of": 6,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 8,
       "minor": false,
-      "n": 1
+      "n": 2
      }
     },
     {
@@ -927,12 +1032,12 @@
      "key": 9,
      "minor": false,
      "held": 4,
-     "of": 6,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 8,
       "minor": false,
-      "n": 1
+      "n": 2
      }
     },
     {
@@ -942,7 +1047,7 @@
      "key": 9,
      "minor": false,
      "held": 4,
-     "of": 6,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 7,
@@ -957,12 +1062,12 @@
      "key": 9,
      "minor": false,
      "held": 4,
-     "of": 6,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 8,
       "minor": false,
-      "n": 1
+      "n": 2
      }
     },
     {
@@ -972,7 +1077,7 @@
      "key": 9,
      "minor": false,
      "held": 3,
-     "of": 6,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 10,
@@ -987,7 +1092,7 @@
      "key": 9,
      "minor": false,
      "held": 2,
-     "of": 6,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 10,
@@ -1002,7 +1107,7 @@
      "key": 10,
      "minor": false,
      "held": 1,
-     "of": 6,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 9,
@@ -1016,8 +1121,8 @@
      "genre": "lofi",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 6,
+     "held": 6,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 1,
@@ -1031,8 +1136,8 @@
      "genre": "lofi",
      "key": 1,
      "minor": false,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1041,8 +1146,8 @@
      "genre": "lofi",
      "key": 1,
      "minor": false,
-     "held": 5,
-     "of": 6,
+     "held": 6,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 2,
@@ -1056,13 +1161,13 @@
      "genre": "lofi",
      "key": 1,
      "minor": false,
-     "held": 3,
-     "of": 6,
+     "held": 4,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 2,
       "minor": false,
-      "n": 2
+      "n": 3
      }
     },
     {
@@ -1071,8 +1176,8 @@
      "genre": "lofi",
      "key": 9,
      "minor": true,
-     "held": 2,
-     "of": 6,
+     "held": 3,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 2,
@@ -1086,8 +1191,8 @@
      "genre": "lofi",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 6,
+     "held": 6,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 2,
@@ -1103,8 +1208,8 @@
      "genre": "lofi",
      "key": 8,
      "minor": false,
-     "held": 5,
-     "of": 6,
+     "held": 6,
+     "of": 8,
      "bside": {
       "genre": "house",
       "key": 8,
@@ -1119,8 +1224,13 @@
      "key": 8,
      "minor": false,
      "held": 6,
-     "of": 6,
-     "bside": null
+     "of": 8,
+     "bside": {
+      "genre": "house",
+      "key": 8,
+      "minor": false,
+      "n": 1
+     }
     },
     {
      "gain": 1,
@@ -1129,12 +1239,12 @@
      "key": 7,
      "minor": false,
      "held": 0,
-     "of": 6,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 8,
       "minor": false,
-      "n": 5
+      "n": 6
      }
     },
     {
@@ -1144,7 +1254,7 @@
      "key": 10,
      "minor": true,
      "held": 1,
-     "of": 6,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 9,
@@ -1159,7 +1269,7 @@
      "key": 11,
      "minor": true,
      "held": 2,
-     "of": 6,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 11,
@@ -1174,7 +1284,7 @@
      "key": 0,
      "minor": false,
      "held": 5,
-     "of": 6,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 11,
@@ -1193,13 +1303,13 @@
     "genre": "house",
     "key": 0,
     "minor": false,
-    "held": 4,
-    "of": 6,
+    "held": 5,
+    "of": 8,
     "bside": {
      "genre": "house",
      "key": 0,
      "minor": true,
-     "n": 2
+     "n": 3
     }
    },
    "changes": [
@@ -1250,8 +1360,8 @@
      "genre": "rnb",
      "key": 0,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1260,8 +1370,8 @@
      "genre": "rnb",
      "key": 0,
      "minor": true,
-     "held": 5,
-     "of": 6,
+     "held": 7,
+     "of": 8,
      "bside": {
       "genre": "house",
       "key": 0,
@@ -1275,13 +1385,13 @@
      "genre": "house",
      "key": 0,
      "minor": true,
-     "held": 4,
-     "of": 6,
+     "held": 5,
+     "of": 8,
      "bside": {
       "genre": "rnb",
       "key": 0,
       "minor": true,
-      "n": 2
+      "n": 3
      }
     },
     {
@@ -1290,8 +1400,8 @@
      "genre": "house",
      "key": 0,
      "minor": true,
-     "held": 5,
-     "of": 6,
+     "held": 7,
+     "of": 8,
      "bside": {
       "genre": "rnb",
       "key": 0,
@@ -1305,8 +1415,8 @@
      "genre": "house",
      "key": 0,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1315,8 +1425,8 @@
      "genre": "house",
      "key": 0,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1325,8 +1435,8 @@
      "genre": "house",
      "key": 0,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1335,8 +1445,8 @@
      "genre": "house",
      "key": 0,
      "minor": true,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1345,8 +1455,8 @@
      "genre": "house",
      "key": 0,
      "minor": true,
-     "held": 5,
-     "of": 6,
+     "held": 7,
+     "of": 8,
      "bside": {
       "genre": "house",
       "key": 0,
@@ -1360,8 +1470,8 @@
      "genre": "house",
      "key": 0,
      "minor": true,
-     "held": 4,
-     "of": 6,
+     "held": 6,
+     "of": 8,
      "bside": {
       "genre": "house",
       "key": 0,
@@ -1375,13 +1485,13 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 6,
+     "held": 5,
+     "of": 8,
      "bside": {
       "genre": "house",
       "key": 0,
       "minor": true,
-      "n": 2
+      "n": 3
      }
     },
     {
@@ -1390,8 +1500,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 5,
-     "of": 6,
+     "held": 7,
+     "of": 8,
      "bside": {
       "genre": "house",
       "key": 0,
@@ -1405,8 +1515,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1415,8 +1525,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1425,8 +1535,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1435,8 +1545,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1445,8 +1555,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1455,8 +1565,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1465,8 +1575,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 6,
-     "of": 6,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1475,8 +1585,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 5,
-     "of": 6,
+     "held": 7,
+     "of": 8,
      "bside": {
       "genre": "house",
       "key": 1,
@@ -1490,13 +1600,13 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 6,
+     "held": 5,
+     "of": 8,
      "bside": {
       "genre": "house",
       "key": 1,
       "minor": false,
-      "n": 2
+      "n": 3
      }
     }
    ],
@@ -1507,8 +1617,8 @@
      "genre": "house",
      "key": 0,
      "minor": true,
-     "held": 4,
-     "of": 6,
+     "held": 5,
+     "of": 8,
      "bside": {
       "genre": "house",
       "key": 0,
@@ -1522,13 +1632,13 @@
      "genre": "house",
      "key": 0,
      "minor": true,
-     "held": 3,
-     "of": 6,
+     "held": 4,
+     "of": 8,
      "bside": {
       "genre": "house",
       "key": 0,
       "minor": false,
-      "n": 3
+      "n": 4
      }
     },
     {
@@ -1537,13 +1647,13 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 3,
-     "of": 6,
+     "held": 4,
+     "of": 8,
      "bside": {
       "genre": "house",
       "key": 0,
       "minor": true,
-      "n": 3
+      "n": 4
      }
     },
     {
@@ -1552,8 +1662,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 6,
+     "held": 6,
+     "of": 8,
      "bside": {
       "genre": "house",
       "key": 0,
@@ -1567,8 +1677,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 6,
+     "held": 6,
+     "of": 8,
      "bside": {
       "genre": "house",
       "key": 0,
@@ -1583,12 +1693,12 @@
      "key": 0,
      "minor": false,
      "held": 4,
-     "of": 6,
+     "of": 8,
      "bside": {
       "genre": "house",
       "key": 0,
       "minor": true,
-      "n": 2
+      "n": 4
      }
     }
    ]
@@ -1602,8 +1712,8 @@
     "genre": "rnb",
     "key": 2,
     "minor": true,
-    "held": 4,
-    "of": 4,
+    "held": 8,
+    "of": 8,
     "bside": null
    },
    "changes": [],
@@ -1617,8 +1727,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1627,8 +1737,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1637,8 +1747,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1647,8 +1757,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1657,8 +1767,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1667,8 +1777,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1677,8 +1787,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1687,8 +1797,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1697,8 +1807,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1707,8 +1817,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1717,8 +1827,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1727,8 +1837,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1737,8 +1847,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1747,8 +1857,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1757,8 +1867,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1767,8 +1877,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1777,8 +1887,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1787,8 +1897,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1797,8 +1907,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1807,8 +1917,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1817,8 +1927,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     }
    ],
@@ -1829,8 +1939,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1839,8 +1949,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1849,8 +1959,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1859,8 +1969,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1869,8 +1979,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1879,8 +1989,8 @@
      "genre": "rnb",
      "key": 2,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     }
    ]
@@ -1894,8 +2004,8 @@
     "genre": "rnb",
     "key": 9,
     "minor": true,
-    "held": 4,
-    "of": 4,
+    "held": 8,
+    "of": 8,
     "bside": null
    },
    "changes": [],
@@ -1909,8 +2019,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1919,8 +2029,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1929,8 +2039,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1939,8 +2049,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1949,8 +2059,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1959,8 +2069,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1969,8 +2079,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1979,8 +2089,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1989,8 +2099,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -1999,8 +2109,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2009,8 +2119,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2019,8 +2129,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2029,8 +2139,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2039,8 +2149,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2049,8 +2159,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2059,8 +2169,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2069,8 +2179,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2079,8 +2189,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2089,8 +2199,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2099,8 +2209,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2109,8 +2219,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     }
    ],
@@ -2121,8 +2231,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2131,8 +2241,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2141,8 +2251,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2151,8 +2261,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2161,8 +2271,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2171,8 +2281,8 @@
      "genre": "rnb",
      "key": 9,
      "minor": true,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     }
    ]
@@ -2186,8 +2296,8 @@
     "genre": "lofi",
     "key": 9,
     "minor": false,
-    "held": 4,
-    "of": 4,
+    "held": 8,
+    "of": 8,
     "bside": null
    },
    "changes": [
@@ -2216,12 +2326,12 @@
      "song_from": "lofi C# major",
      "song_to": "lofi A minor",
      "warned": true,
-     "bside": false
+     "bside": true
     }
    ],
    "steps": 26,
-   "warnings": 5,
-   "false_alarms": 2,
+   "warnings": 8,
+   "false_alarms": 5,
    "exposure": [
     {
      "gain": 0.5,
@@ -2229,8 +2339,8 @@
      "genre": "lofi",
      "key": 9,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2239,8 +2349,8 @@
      "genre": "lofi",
      "key": 9,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2249,8 +2359,8 @@
      "genre": "lofi",
      "key": 9,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2259,8 +2369,8 @@
      "genre": "lofi",
      "key": 9,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2269,8 +2379,8 @@
      "genre": "lofi",
      "key": 9,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2279,8 +2389,8 @@
      "genre": "lofi",
      "key": 9,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2289,8 +2399,8 @@
      "genre": "lofi",
      "key": 9,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2299,8 +2409,8 @@
      "genre": "lofi",
      "key": 9,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2309,8 +2419,8 @@
      "genre": "lofi",
      "key": 9,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2319,8 +2429,8 @@
      "genre": "lofi",
      "key": 9,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2329,8 +2439,8 @@
      "genre": "lofi",
      "key": 9,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2339,8 +2449,8 @@
      "genre": "lofi",
      "key": 9,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2349,18 +2459,8 @@
      "genre": "lofi",
      "key": 9,
      "minor": false,
-     "held": 4,
-     "of": 4,
-     "bside": null
-    },
-    {
-     "gain": 1.15,
-     "warm": 0,
-     "genre": "lofi",
-     "key": 9,
-     "minor": false,
-     "held": 3,
-     "of": 4,
+     "held": 7,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 10,
@@ -2369,78 +2469,28 @@
      }
     },
     {
+     "gain": 1.15,
+     "warm": 0,
+     "genre": "lofi",
+     "key": 9,
+     "minor": false,
+     "held": 5,
+     "of": 8,
+     "bside": {
+      "genre": "lofi",
+      "key": 10,
+      "minor": false,
+      "n": 2
+     }
+    },
+    {
      "gain": 1.2,
      "warm": 0,
      "genre": "lofi",
      "key": 9,
      "minor": false,
-     "held": 2,
-     "of": 4,
-     "bside": {
-      "genre": "lofi",
-      "key": 1,
-      "minor": false,
-      "n": 1
-     }
-    },
-    {
-     "gain": 1.25,
-     "warm": 0,
-     "genre": "lofi",
-     "key": 9,
-     "minor": true,
-     "held": 3,
-     "of": 4,
-     "bside": {
-      "genre": "lofi",
-      "key": 1,
-      "minor": false,
-      "n": 1
-     }
-    },
-    {
-     "gain": 1.3,
-     "warm": 0,
-     "genre": "lofi",
-     "key": 1,
-     "minor": false,
      "held": 4,
-     "of": 4,
-     "bside": null
-    },
-    {
-     "gain": 1.35,
-     "warm": 0,
-     "genre": "lofi",
-     "key": 1,
-     "minor": false,
-     "held": 4,
-     "of": 4,
-     "bside": null
-    },
-    {
-     "gain": 1.4,
-     "warm": 0,
-     "genre": "lofi",
-     "key": 1,
-     "minor": false,
-     "held": 2,
-     "of": 4,
-     "bside": {
-      "genre": "lofi",
-      "key": 2,
-      "minor": false,
-      "n": 1
-     }
-    },
-    {
-     "gain": 1.45,
-     "warm": 0,
-     "genre": "lofi",
-     "key": 9,
-     "minor": true,
-     "held": 1,
-     "of": 4,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 1,
@@ -2449,18 +2499,93 @@
      }
     },
     {
-     "gain": 1.5,
+     "gain": 1.25,
+     "warm": 0,
+     "genre": "lofi",
+     "key": 9,
+     "minor": true,
+     "held": 6,
+     "of": 8,
+     "bside": {
+      "genre": "lofi",
+      "key": 1,
+      "minor": false,
+      "n": 2
+     }
+    },
+    {
+     "gain": 1.3,
+     "warm": 0,
+     "genre": "lofi",
+     "key": 1,
+     "minor": false,
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "lofi",
+      "key": 9,
+      "minor": true,
+      "n": 1
+     }
+    },
+    {
+     "gain": 1.35,
+     "warm": 0,
+     "genre": "lofi",
+     "key": 1,
+     "minor": false,
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "lofi",
+      "key": 9,
+      "minor": true,
+      "n": 1
+     }
+    },
+    {
+     "gain": 1.4,
+     "warm": 0,
+     "genre": "lofi",
+     "key": 1,
+     "minor": false,
+     "held": 4,
+     "of": 8,
+     "bside": {
+      "genre": "lofi",
+      "key": 9,
+      "minor": true,
+      "n": 2
+     }
+    },
+    {
+     "gain": 1.45,
      "warm": 0,
      "genre": "lofi",
      "key": 9,
      "minor": true,
      "held": 3,
-     "of": 4,
+     "of": 8,
+     "bside": {
+      "genre": "lofi",
+      "key": 1,
+      "minor": false,
+      "n": 3
+     }
+    },
+    {
+     "gain": 1.5,
+     "warm": 0,
+     "genre": "lofi",
+     "key": 9,
+     "minor": true,
+     "held": 6,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 2,
       "minor": true,
-      "n": 1
+      "n": 2
      }
     }
    ],
@@ -2471,8 +2596,8 @@
      "genre": "lofi",
      "key": 9,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2481,8 +2606,8 @@
      "genre": "lofi",
      "key": 9,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2491,8 +2616,8 @@
      "genre": "lofi",
      "key": 9,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2501,8 +2626,8 @@
      "genre": "lofi",
      "key": 9,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2511,9 +2636,14 @@
      "genre": "lofi",
      "key": 9,
      "minor": false,
-     "held": 4,
-     "of": 4,
-     "bside": null
+     "held": 6,
+     "of": 8,
+     "bside": {
+      "genre": "lofi",
+      "key": 10,
+      "minor": false,
+      "n": 2
+     }
     },
     {
      "gain": 1,
@@ -2521,13 +2651,13 @@
      "genre": "lofi",
      "key": 9,
      "minor": false,
-     "held": 2,
-     "of": 4,
+     "held": 4,
+     "of": 8,
      "bside": {
       "genre": "lofi",
       "key": 10,
       "minor": false,
-      "n": 2
+      "n": 4
      }
     }
    ]
@@ -2541,14 +2671,14 @@
     "genre": "house",
     "key": 0,
     "minor": false,
-    "held": 4,
-    "of": 4,
+    "held": 8,
+    "of": 8,
     "bside": null
    },
    "changes": [],
    "steps": 26,
-   "warnings": 1,
-   "false_alarms": 1,
+   "warnings": 2,
+   "false_alarms": 2,
    "exposure": [
     {
      "gain": 0.5,
@@ -2556,13 +2686,13 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 3,
-     "of": 4,
+     "held": 6,
+     "of": 8,
      "bside": {
       "genre": "house",
       "key": 0,
       "minor": true,
-      "n": 1
+      "n": 2
      }
     },
     {
@@ -2571,8 +2701,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2581,8 +2711,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2591,8 +2721,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2601,8 +2731,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2611,8 +2741,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2621,8 +2751,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2631,8 +2761,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2641,8 +2771,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2651,8 +2781,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2661,8 +2791,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2671,8 +2801,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2681,8 +2811,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2691,8 +2821,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2701,8 +2831,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2711,8 +2841,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2721,8 +2851,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2731,8 +2861,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2741,8 +2871,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2751,9 +2881,14 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
-     "bside": null
+     "held": 7,
+     "of": 8,
+     "bside": {
+      "genre": "house",
+      "key": 1,
+      "minor": false,
+      "n": 1
+     }
     },
     {
      "gain": 1.5,
@@ -2761,13 +2896,13 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 3,
-     "of": 4,
+     "held": 6,
+     "of": 8,
      "bside": {
       "genre": "house",
       "key": 1,
       "minor": false,
-      "n": 1
+      "n": 2
      }
     }
    ],
@@ -2778,8 +2913,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2788,8 +2923,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2798,8 +2933,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2808,8 +2943,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2818,8 +2953,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     },
     {
@@ -2828,8 +2963,8 @@
      "genre": "house",
      "key": 0,
      "minor": false,
-     "held": 4,
-     "of": 4,
+     "held": 8,
+     "of": 8,
      "bside": null
     }
    ]
@@ -2838,19 +2973,19 @@
  "totals": {
   "off": {
    "changes": 18,
-   "warned": 16,
-   "bside": 9,
+   "warned": 18,
+   "bside": 11,
    "steps": 104,
-   "warnings": 40,
-   "false_alarms": 24
+   "warnings": 63,
+   "false_alarms": 45
   },
   "full": {
    "changes": 3,
    "warned": 3,
-   "bside": 1,
+   "bside": 2,
    "steps": 104,
-   "warnings": 6,
-   "false_alarms": 3
+   "warnings": 10,
+   "false_alarms": 7
   }
  }
 }

@@ -38,7 +38,9 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(page); pg.wait_for_function("document.getElementById('compl').textContent.length>20", timeout=15000)
     sample = pg.evaluate(READ); print("sample:", sample)
-    if not sample[2].startswith("Steady") or not sample[3]: fails.append("sample: expected a steady song and no B-side button")
+    # a 10% cooler photo of the sample comes out in D# minor, so it sits close to a line
+    if "held under 7 of 8" not in sample[2] or "R&B in D# minor" not in sample[2] or sample[3]:
+        fails.append("sample: expected 7 of 8 with a B-side in D# minor")
     pg.evaluate(LOAD, BRIGHT)
     a = pg.evaluate(READ); print("bright A-side:", a)
     if a[:2] != ["House", "C major"]: fails.append(f"bright: expected House in C major, got {a[:2]}")
@@ -63,11 +65,11 @@ with sync_playwright() as p:
     if pg.evaluate(CARD): fails.append(f"picked on the b-side: the card still prints {pg.evaluate(CARD)}")
     if "Playing the B-side" in mixed[2]: fails.append("picked on the b-side: it isn't playing the B-side any more")
     pg.click("#bside")
-    # the wall switch already evens out the light, so only the four small changes are worth trying
+    # the wall switch changes how the photo is read, and the check tries the same 8 changes either way
     pg.click("#wall"); pg.evaluate(LOAD, {}); on = pg.evaluate(READ); print("wall on:", on)
-    if "all 4 small changes" not in on[2]: fails.append("wall on: expected a steady song over 4 checks")
+    if "all 8 small changes" not in on[2]: fails.append("wall on: expected a steady song over 8 checks")
     pg.click("#wall"); pg.evaluate(LOAD, {}); off = pg.evaluate(READ); print("wall off:", off)
-    if "all 6 small changes" not in off[2]: fails.append("wall off: expected a steady song over 6 checks")
+    if off[2] != sample[2]: fails.append("wall off again: expected the same message as the first read")
     b.close()
 fails += errs
 print("fails:", fails)
