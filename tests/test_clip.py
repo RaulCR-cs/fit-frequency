@@ -22,7 +22,7 @@ with sync_playwright() as p:
     with pg.expect_download(timeout=40000):
         pg.click("#clip"); pg.wait_for_timeout(1500)
         open_ = pg.evaluate("[...document.querySelectorAll('#file,#wall,#bside,#mapBtn,#genres .chip,#mapGrid .sq,#mapSides .side')].filter(e=>!e.disabled).map(e=>e.id||e.textContent.trim()||e.className)")
-        chooser = []; pg.on("filechooser", chooser.append)
+        chooser = []; pg.on("filechooser", lambda f: chooser.append(f))
         pg.click("label.up", force=True); pg.click("[data-g=trap]", force=True); pg.click("#wall", force=True); pg.wait_for_timeout(300)
         same = pg.evaluate("JSON.stringify(__ff.state())") == before
         print("mid: still enabled =", open_[:6], len(open_), "| file picker opened =", bool(chooser), "| song unchanged =", same)
@@ -30,7 +30,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(300)
     if pg.evaluate("[...document.querySelectorAll('#file,#wall,#mapBtn,#genres .chip')].some(e=>e.disabled)"): errs.append("inputs stayed off after the clip")
     # leaving the tab freezes the picture, so the clip is dropped with a note
-    saved = []; pg.on("download", saved.append)
+    saved = []; pg.on("download", lambda d: saved.append(d))
     pg.click("#clip"); pg.wait_for_timeout(1500)
     pg.evaluate("Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'))")
     pg.wait_for_timeout(1500)
