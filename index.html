@@ -112,7 +112,7 @@ label.up:has(input:disabled),.chip:disabled,.sq:disabled,.side:disabled{opacity:
 <main class="band main">
   <section>
     <div class="sleeve" id="sleeve"><canvas id="card" width="1080" height="1350" aria-label="Release card for the current fit"></canvas><img id="cardImg" alt="Release card, long-press or right-click to save"></div>
-    <p class="hint" id="hint">Sample fit shown. Long-press (phone) or right-click (laptop) the card to save it.</p>
+    <p class="hint" id="hint" role="status">Sample fit shown. Long-press (phone) or right-click (laptop) the card to save it.</p>
   </section>
   <section class="panel">
     <div class="row">
@@ -464,8 +464,11 @@ $("mapSides").addEventListener("click",e=>{const b=e.target.closest(".side");if(
 $("clip").addEventListener("click",clip);
 $("copy").addEventListener("click",async()=>{const t=`${state.title} (${GENRES[state.genre].name}, ${state.bpm} BPM, ${NOTES[state.key]} ${state.minor?"minor":"major"}). ${state.compl} Made with Fit Frequency.`;
   try{await navigator.clipboard.writeText(t);$("copied").textContent="Copied"}catch(e){$("copied").textContent=t}});
-function load(img,sample){state.manual=null;state.photo=img;readPhoto(img);render();$("hint").textContent=sample?"Sample fit shown. Long-press (phone) or right-click (laptop) the card to save it.":"Your fit. Long-press (phone) or right-click (laptop) the card to save it."}
-$("file").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{load(im,false);URL.revokeObjectURL(u)};im.src=u});
+function load(img,sample){state.manual=null;state.photo=img;state.sample=sample;readPhoto(img);render();$("hint").textContent=sample?"Sample fit shown. Long-press (phone) or right-click (laptop) the card to save it.":"Your fit. Long-press (phone) or right-click (laptop) the card to save it."}
+$("file").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();e.target.value="";  // so the same file can be picked again
+  im.onload=()=>{load(im,false);URL.revokeObjectURL(u)};
+  im.onerror=()=>{URL.revokeObjectURL(u);$("hint").textContent=`That photo wouldn't open. ${state.sample?"The sample fit":"Your last photo"} is still showing.`};
+  im.src=u});
 
 // sample fit: a drawn outfit so the page works before any upload
 const SAMPLE={bg:"#e9e6e1",floor:"#d8d3cc",top:"#5d6236",hood:"#4b4f2b",legs:"#1f2638",belt:"#2a3349",shoe:"#f2efe8",stripe:"#b8492e",skin:"#c9a27a"};
